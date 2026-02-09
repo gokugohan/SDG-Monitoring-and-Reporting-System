@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :root {
+        --sdg-1: #E5243B;
+        --sdg-2: #DDA63A;
+        --sdg-3: #4C9F38;
+        --sdg-4: #C5192D;
+        --sdg-5: #FF3A21;
+        --sdg-6: #26BDE2;
+        --sdg-7: #FCC30B;
+        --sdg-8: #A21942;
+        --sdg-9: #FD6925;
+        --sdg-10: #DD1367;
+        --sdg-11: #FD9D24;
+        --sdg-12: #BF8B2E;
+        --sdg-13: #3F7E44;
+        --sdg-14: #0A97D9;
+        --sdg-15: #56C02B;
+        --sdg-16: #00689D;
+        --sdg-17: #19486A;
+
+        /* Performance Classifications - NITI Aayog Reference */
+        --sdg-aspirant: #e60000;
+        /* 0-49 Red */
+        --sdg-performer: #ffa500;
+        /* 50-64 Amber */
+        --sdg-frontrunner: #008000;
+        /* 65-99 Green */
+        --sdg-achiever: #2e3192;
+        /* 100 Blue/Purple */
+    }
+
+    body {
+        @apply selection:bg-indigo-100 selection:text-indigo-900;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Premium Scrollbar */
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-gray-200 dark:bg-gray-800 rounded-full border-4 border-solid border-white dark:border-gray-950;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-gray-300 dark:bg-gray-700;
+    }
+}
+
+@layer components {
+    .bg-sdg-aspirant {
+        background-color: var(--sdg-aspirant);
+        color: white;
+    }
+
+    .bg-sdg-performer {
+        background-color: var(--sdg-performer);
+        color: white;
+    }
+
+    .bg-sdg-frontrunner {
+        background-color: var(--sdg-frontrunner);
+        color: white;
+    }
+
+    .bg-sdg-achiever {
+        background-color: var(--sdg-achiever);
+        color: white;
+    }
+
+    .text-sdg-aspirant {
+        color: var(--sdg-aspirant);
+    }
+
+    .text-sdg-performer {
+        color: var(--sdg-performer);
+    }
+
+    .text-sdg-frontrunner {
+        color: var(--sdg-frontrunner);
+    }
+
+    .text-sdg-achiever {
+        color: var(--sdg-achiever);
+    }
+
+    .border-sdg-aspirant {
+        border-color: var(--sdg-aspirant);
+    }
+
+    .border-sdg-performer {
+        border-color: var(--sdg-performer);
+    }
+
+    .border-sdg-frontrunner {
+        border-color: var(--sdg-frontrunner);
+    }
+
+    .border-sdg-achiever {
+        border-color: var(--sdg-achiever);
+    }
+
+    /* Glass Effects */
+    .glass-panel {
+        @apply bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl border border-white/20 dark:border-gray-800/50 shadow-glass;
+    }
+
+    .glass-card {
+        @apply bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-premium hover:shadow-xl transition-all duration-500 rounded-3xl;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}

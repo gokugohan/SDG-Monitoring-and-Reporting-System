@@ -1,0 +1,155 @@
+<?php
+
+namespace App\Livewire\Public;
+
+use App\Models\Municipality;
+use App\Models\Sdg;
+use App\Models\Indicator;
+use App\Models\IndicatorStatus;
+use Livewire\Component;
+use Livewire\WithPagination;
+
+class MunicipalityDetail extends Component
+{
+    use WithPagination;
+
+    public $municipalityId;
+    public $search = '';
+    public $filterSdg = '';
+    public $filterStatus = '';
+
+    protected $queryString = ['search', 'filterSdg', 'filterStatus'];
+
+    public function mount($municipalityId)
+    {
+        $this->municipalityId = $municipalityId;
+    }
+
+    public function render()
+    {
+        $municipality = Municipality::findOrFail($this->municipalityId);
+
+        // Fetch all SDGs with performance data for this municipality
+        $sdgs = Sdg::all()->map(function ($sdg) use ($municipality) {
+            $score = $this->getMunicipalityScoreForSdg($sdg, $municipality->id, 2024);
+            return [
+                'id' => $sdg->id,
+                'number' => $sdg->number,
+                'title' => $sdg->title,
+                'score' => $score,
+                'performance_label' => $this->getPerformanceLabelForScore($score),
+                'performance_color' => $this->getPerformanceColorForScore($score),
+                'performance_bg_class' => $this->getPerformanceBgClassForScore($score),
+            ];
+        });
+
+        // Calculate overall composite score
+        $overallScore = $sdgs->avg('score');
+
+        // Fetch indicators with data points for this municipality
+        $indicators = Indicator::with([
+            'sdg',
+            'status',
+            'category',
+            'dataPoints' => function ($query) {
+                $query->where('municipality_id', $this->municipalityId)->orderBy('year', 'desc');
+            }
+        ])
+            ->whereHas('dataPoints', function ($query) {
+                $query->where('municipality_id', $this->municipalityId);
+            })
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('title', 'like', '%' . $this->search . '%')
+                        ->orWhere('code', 'like', '%' . $this->search . '%');
+                });
+            })
+            ->when($this->filterSdg, function ($query) {
+                $query->where('sdg_id', $this->filterSdg);
+            })
+            ->when($this->filterStatus, function ($query) {
+                $query->where('status_id', $this->filterStatus);
+            })
+            ->get()
+            ->map(function (Indicator $indicator) {
+                $latestDataPoint = $indicator->dataPoints->first();
+
+                $indicator->latest_value = $latestDataPoint ? $latestDataPoint->value : null;
+                $indicator->latest_year = $latestDataPoint ? $latestDataPoint->year : null;
+                $indicator->performance_score = ($indicator->latest_value && $indicator->target_value)
+                    ? ($indicator->latest_value / $indicator->target_value) * 100
+                    : 0;
+
+                return $indicator;
+            });
+
+        return view('livewire.public.public-municipality-detail', [
+            'municipality' => $municipality,
+            'sdgs' => $sdgs,
+            'overallScore' => $overallScore,
+            'indicators' => $indicators,
+            'allSdgs' => Sdg::all(),
+            'statuses' => IndicatorStatus::all(),
+        ]);
+    }
+
+    private function getMunicipalityScoreForSdg($sdg, $municipalityId, $year)
+    {
+        $indicators = $sdg->indicators()->with([
+            'dataPoints' => function ($q) use ($municipalityId, $year) {
+                $q->where('municipality_id', $municipalityId)->where('year', $year);
+            }
+        ])->get();
+
+        if ($indicators->isEmpty()) {
+            return 0.0;
+        }
+
+        $scores = $indicators->map(function ($indicator) {
+            $dataPoint = $indicator->dataPoints->first();
+            if (!$dataPoint || !$indicator->target_value || $indicator->target_value == 0) {
+                return null;
+            }
+            return ($dataPoint->value / $indicator->target_value) * 100;
+        })->filter(fn($s) => $s !== null);
+
+        if ($scores->isEmpty()) {
+            return 0.0;
+        }
+
+        return round($scores->average(), 2);
+    }
+
+    private function getPerformanceLabelForScore($score)
+    {
+        if ($score >= 100)
+            return __('Achiever');
+        if ($score >= 65)
+            return __('Front Runner');
+        if ($score >= 50)
+            return __('Performer');
+        return __('Aspirant');
+    }
+
+    private function getPerformanceColorForScore($score)
+    {
+        if ($score >= 100)
+            return '#2e3192';
+        if ($score >= 65)
+            return '#28a745';
+        if ($score >= 50)
+            return '#ffc107';
+        return '#dc3545';
+    }
+
+    private function getPerformanceBgClassForScore($score)
+    {
+        if ($score >= 100)
+            return 'bg-sdg-achiever';
+        if ($score >= 65)
+            return 'bg-sdg-frontrunner';
+        if ($score >= 50)
+            return 'bg-sdg-performer';
+        return 'bg-sdg-aspirant';
+    }
+}
