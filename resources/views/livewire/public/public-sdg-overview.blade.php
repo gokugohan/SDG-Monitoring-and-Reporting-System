@@ -135,7 +135,7 @@
                                 <td class="px-8 py-7 text-right">
                                     <a href="{{ route('public.sdgs.detail', $sdg->id) }}" wire:navigate
                                         class="inline-flex items-center gap-2.5 px-6 py-2.5 bg-gray-950 dark:bg-white text-white dark:text-gray-900 rounded-2xl text-[10px] font-black uppercase tracking-[0.15em] hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:text-white transition-all duration-300 shadow-xl shadow-gray-300/30 dark:shadow-none hover:-translate-y-1">
-                                        {{ __('Deep Dive') }}
+                                        <!-- {{ __('Deep Dive') }} -->
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                                 d="M13 7l5 5m0 0l-5 5m5-5H6" />
