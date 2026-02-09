@@ -70,13 +70,13 @@ class Sdg extends Model
     {
         $score = $this->composite_score;
 
-        if ($score >= 100)
-            return __('Achiever');
+        if ($score >= 85)
+            return __('SDG Achieved');
         if ($score >= 65)
-            return __('Front Runner');
+            return __('Challenges Remain');
         if ($score >= 50)
-            return __('Performer');
-        return __('Aspirant');
+            return __('Significant Challenges');
+        return __('Major Challenges');
     }
 
     /**
@@ -86,13 +86,13 @@ class Sdg extends Model
     {
         $score = $this->composite_score;
 
-        if ($score >= 100)
-            return 'bg-sdg-achiever';
+        if ($score >= 85)
+            return 'bg-sdg-achieved';
         if ($score >= 65)
-            return 'bg-sdg-frontrunner';
+            return 'bg-sdg-challenges';
         if ($score >= 50)
-            return 'bg-sdg-performer';
-        return 'bg-sdg-aspirant';
+            return 'bg-sdg-significant';
+        return 'bg-sdg-major';
     }
 
 
@@ -217,13 +217,13 @@ class Sdg extends Model
      */
     private function getPerformanceLabelForScore(float $score): string
     {
-        if ($score >= 100)
-            return __('Achiever');
+        if ($score >= 85)
+            return __('SDG Achieved');
         if ($score >= 65)
-            return __('Front Runner');
+            return __('Challenges Remain');
         if ($score >= 50)
-            return __('Performer');
-        return __('Aspirant');
+            return __('Significant Challenges');
+        return __('Major Challenges');
     }
 
     /**
@@ -231,13 +231,13 @@ class Sdg extends Model
      */
     private function getPerformanceColorForScore(float $score): string
     {
-        if ($score >= 100)
-            return '#2e3192';
+        if ($score >= 85)
+            return '#28a745'; // Green
         if ($score >= 65)
-            return '#28a745';
+            return '#ffc107'; // Yellow
         if ($score >= 50)
-            return '#ffc107';
-        return '#dc3545';
+            return '#fd7e14'; // Orange
+        return '#dc3545';     // Red
     }
 
     /**
@@ -251,5 +251,37 @@ class Sdg extends Model
 
         $scores = $sdgs->map(fn($s) => $s->composite_score);
         return round($scores->average(), 1);
+    }
+
+    /**
+     * Get global performance classification label
+     */
+    public static function getGlobalPerformanceLabel(): string
+    {
+        $score = self::getGlobalCompositeScore();
+
+        if ($score >= 85)
+            return __('SDG Achieved');
+        if ($score >= 65)
+            return __('Challenges Remain');
+        if ($score >= 50)
+            return __('Significant Challenges');
+        return __('Major Challenges');
+    }
+
+    /**
+     * Get global performance color class
+     */
+    public static function getGlobalPerformanceColorClass(): string
+    {
+        $score = self::getGlobalCompositeScore();
+
+        if ($score >= 85)
+            return 'bg-emerald-50 text-emerald-600 border-emerald-100';
+        if ($score >= 65)
+            return 'bg-amber-50 text-amber-600 border-amber-100';
+        if ($score >= 50)
+            return 'bg-orange-50 text-orange-600 border-orange-100';
+        return 'bg-red-50 text-red-600 border-red-100';
     }
 }

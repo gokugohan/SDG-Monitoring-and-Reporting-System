@@ -49,43 +49,43 @@
                     {{ __('Performance Index') }}
                 </h3>
                 <p class="text-[10px] font-medium text-gray-500 mb-6 leading-relaxed">
-                    {{ __('The index tracks regional progress toward 2030 targets using NITI Aayog\'s standardized classification system.') }}
+                    {{ __('The index tracks regional progress toward 2030 targets using the Global SDSN standardized classification system.') }}
                 </p>
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-4 h-4 rounded shadow-sm bg-sdg-achiever"></div>
+                        <div class="w-4 h-4 rounded shadow-sm bg-sdg-achieved"></div>
                         <div class="flex flex-col">
                             <span
-                                class="text-xs text-gray-900 dark:text-gray-100 leading-none">{{ __('Achiever') }}</span>
+                                class="text-xs text-gray-900 dark:text-gray-100 leading-none">{{ __('SDG Achieved') }}</span>
                             <span
-                                class="text-[9px] text-gray-400 uppercase">{{ __('100% Progress - Target benchmark fully met or exceeded') }}</span>
+                                class="text-[9px] text-gray-400 uppercase">{{ __('85-100% Progress - SDG target benchmark met or exceeded') }}</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
-                        <div class="w-4 h-4 rounded shadow-sm bg-sdg-frontrunner"></div>
+                        <div class="w-4 h-4 rounded shadow-sm bg-sdg-challenges"></div>
                         <div class="flex flex-col">
                             <span
-                                class="text-xs text-gray-900 dark:text-gray-100 leading-none">{{ __('Front Runner') }}</span>
+                                class="text-xs text-gray-900 dark:text-gray-100 leading-none">{{ __('Challenges Remain') }}</span>
                             <span
-                                class="text-[9px] text-gray-400 uppercase">{{ __('65-99% Progress - Substantial progress toward targets') }}</span>
+                                class="text-[9px] text-gray-400 uppercase">{{ __('65-84% Progress - Challenges remain toward meeting targets') }}</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
-                        <div class="w-4 h-4 rounded shadow-sm bg-sdg-performer"></div>
+                        <div class="w-4 h-4 rounded shadow-sm bg-sdg-significant"></div>
                         <div class="flex flex-col">
                             <span
-                                class="text-xs text-gray-900 dark:text-gray-100 leading-none">{{ __('Performer') }}</span>
+                                class="text-xs text-gray-900 dark:text-gray-100 leading-none">{{ __('Significant Challenges') }}</span>
                             <span
-                                class="text-[9px] text-gray-400 uppercase">{{ __('50-64% Progress - Moderate progress, requires acceleration') }}</span>
+                                class="text-[9px] text-gray-400 uppercase">{{ __('50-64% Progress - Significant challenges to overcome') }}</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
-                        <div class="w-4 h-4 rounded shadow-sm bg-sdg-aspirant"></div>
+                        <div class="w-4 h-4 rounded shadow-sm bg-sdg-major"></div>
                         <div class="flex flex-col">
                             <span
-                                class="text-xs text-gray-900 dark:text-gray-100 leading-none">{{ __('Aspirant') }}</span>
+                                class="text-xs text-gray-900 dark:text-gray-100 leading-none">{{ __('Major Challenges') }}</span>
                             <span
-                                class="text-[9px] text-gray-400 uppercase">{{ __('0-49% Progress - Minimal progress, high priority for action') }}</span>
+                                class="text-[9px] text-gray-400 uppercase">{{ __('0-49% Progress - Major challenges, high priority for action') }}</span>
                         </div>
                     </div>
                     <div class="h-[1px] bg-gray-50 dark:bg-gray-800 my-2"></div>
@@ -174,12 +174,12 @@
                         });
 
                         const label = `
-                                                <div class="p-2 font-inter text-center">
-                                                    <div class="text-[10px] font-black uppercase text-gray-400 mb-1">${data.name}</div>
-                                                    <div class="text-lg font-black text-gray-900">${data.formatted}</div>
-                                                    <div class="text-[8px] font-bold text-indigo-500 uppercase mt-1">{{ __('Status') }}: ${data.color === '#2e3192' ? '{{ __('Achiever') }}' : (data.color === '#28a745' ? '{{ __('Front Runner') }}' : (data.color === '#ffc107' ? '{{ __('Performer') }}' : '{{ __('Aspirant') }}'))}</div>
-                                                </div>
-                                            `;
+                                                    <div class="p-2 font-inter text-center">
+                                                        <div class="text-[10px] font-black uppercase text-gray-400 mb-1">${data.name}</div>
+                                                        <div class="text-lg font-black text-gray-900">${data.formatted}</div>
+                                                         <div class="text-[8px] font-bold text-indigo-500 uppercase mt-1">{{ __('Status') }}: ${data.color === '#28a745' ? '{{ __('SDG Achieved') }}' : (data.color === '#ffc107' ? '{{ __('Challenges Remain') }}' : (data.color === '#fd7e14' ? '{{ __('Significant Challenges') }}' : '{{ __('Major Challenges') }}'))}</div>
+                                                    </div>
+                                                `;
                         layer.setTooltipContent(label);
                     } else {
                         layer.setStyle({
@@ -256,12 +256,12 @@
                             });
 
                             const label = data ? `
-                                                            <div class="p-2 font-inter text-center">
-                                                                <div class="text-[10px] font-black uppercase text-gray-400 mb-1">${data.name}</div>
-                                                                <div class="text-lg font-black text-gray-900">${data.formatted}</div>
-                                                                <div class="text-[8px] font-bold text-indigo-500 uppercase mt-1">{{ __('Inspection Active') }}</div>
-                                                            </div>
-                                                        ` : feature.properties.NAME_1;
+                                                                <div class="p-2 font-inter text-center">
+                                                                    <div class="text-[10px] font-black uppercase text-gray-400 mb-1">${data.name}</div>
+                                                                    <div class="text-lg font-black text-gray-900">${data.formatted}</div>
+                                                                    <div class="text-[8px] font-bold text-indigo-500 uppercase mt-1">{{ __('Inspection Active') }}</div>
+                                                                </div>
+                                                            ` : feature.properties.NAME_1;
 
                             layer.bindTooltip(label, {
                                 sticky: true,

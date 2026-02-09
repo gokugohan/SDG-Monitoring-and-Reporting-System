@@ -33,8 +33,8 @@
             </div>
             <div class="h-10 w-[1px] bg-gray-100 dark:bg-gray-800 mx-2"></div>
             <span
-                class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest text-white shadow-lg {{ $overallScore >= 65 ? 'bg-sdg-frontrunner' : ($overallScore >= 50 ? 'bg-sdg-performer' : 'bg-sdg-aspirant') }}">
-                {{ $overallScore >= 100 ? __('Achiever') : ($overallScore >= 65 ? __('Front Runner') : ($overallScore >= 50 ? __('Performer') : __('Aspirant'))) }}
+                class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest text-white shadow-lg {{ $overallScore >= 85 ? 'bg-sdg-achieved' : ($overallScore >= 65 ? 'bg-sdg-challenges' : ($overallScore >= 50 ? 'bg-sdg-significant' : 'bg-sdg-major')) }}">
+                {{ $overallScore >= 85 ? __('SDG Achieved') : ($overallScore >= 65 ? __('Challenges Remain') : ($overallScore >= 50 ? __('Significant Challenges') : __('Major Challenges'))) }}
             </span>
         </div>
     </div>

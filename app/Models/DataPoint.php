@@ -125,13 +125,13 @@ class DataPoint extends Model
             return '#F3F4F6'; // Default Gray-100 for no data
         }
 
-        if ($score >= 100)
-            return '#2e3192';    // Achiever (Blue)
+        if ($score >= 85)
+            return '#28a745';    // SDG Achieved (Green)
         if ($score >= 65)
-            return '#28a745';    // Front Runner (Green)
+            return '#ffc107';    // Challenges Remain (Yellow)
         if ($score >= 50)
-            return '#ffc107';    // Performer (Yellow/Amber)
+            return '#fd7e14';    // Significant Challenges (Orange)
 
-        return '#dc3545';                       // Aspirant (Red)
+        return '#dc3545';        // Major Challenges (Red)
     }
 }

@@ -61,7 +61,7 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-50 dark:divide-gray-800/50">
-                        @foreach ($sdgs->sortByDesc('composite_score') as $index => $sdg)
+                        @foreach ($sdgs as $index => $sdg)
                             <tr class="group hover:bg-indigo-50/30 dark:hover:bg-indigo-950/10 transition-all duration-500 animate-in fade-in slide-in-from-bottom-2 duration-700"
                                 style="animation-delay: {{ $loop->index * 50 }}ms; animation-fill-mode: both;">
                                 <!-- Goal Number & Icon -->
@@ -106,7 +106,7 @@
                                         <div class="flex justify-between items-end">
                                             <div class="flex items-baseline gap-1">
                                                 <span
-                                                    class="text-3xl font-black leading-none tracking-tighter {{ $sdg->performance_color_class === 'bg-sdg-aspirant' ? 'text-red-500' : ($sdg->performance_color_class === 'bg-sdg-performer' ? 'text-amber-500' : ($sdg->performance_color_class === 'bg-sdg-frontrunner' ? 'text-emerald-500' : 'text-blue-600')) }}">
+                                                    class="text-3xl font-black leading-none tracking-tighter {{ $sdg->performance_color_class === 'bg-sdg-major' ? 'text-red-500' : ($sdg->performance_color_class === 'bg-sdg-significant' ? 'text-orange-500' : ($sdg->performance_color_class === 'bg-sdg-challenges' ? 'text-amber-500' : 'text-emerald-600')) }}">
                                                     {{ round($sdg->composite_score) }}
                                                 </span>
                                                 <span class="text-[10px] font-black text-gray-400 opacity-50">/100</span>
@@ -218,14 +218,14 @@
         <div class="flex-1 text-center md:text-left">
             <h5 class="text-xs font-black text-indigo-900 dark:text-indigo-100 uppercase tracking-[0.2em]">{{ __('Scoring & Methodology') }}</h5>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 font-medium leading-relaxed max-w-2xl">
-                {{ __('The SDG Index Score is a weighted composite calculated from verified national and municipal indicators. Our classification follows the NITI Aayog standard, categorizing performance tiers from') }} <span
-                    class="text-red-500 font-bold">{{ __('Aspirant') }}</span> {{ __('to') }} <span
-                    class="text-blue-600 font-bold">{{ __('Achiever') }}</span>.
+                {{ __('The SDG Index Score is a weighted composite calculated from verified national and municipal indicators. Our classification follows the Global SDSN standard, categorizing performance tiers from') }} <span
+                    class="text-red-500 font-bold">{{ __('Major Challenges') }}</span> {{ __('to') }} <span
+                    class="text-emerald-600 font-bold">{{ __('SDG Achieved') }}</span>.
             </p>
         </div>
         <div
             class="flex gap-1.5 p-3 bg-white/50 dark:bg-gray-800/50 rounded-2xl border border-white/50 dark:border-gray-700/50 shadow-inner-light">
-            @foreach(['aspirant', 'performer', 'frontrunner', 'achiever'] as $cat)
+            @foreach(['major', 'significant', 'challenges', 'achieved'] as $cat)
                 <div class="relative group">
                     <div
                         class="w-4 h-4 rounded-full bg-sdg-{{ $cat }} shadow-lg transition-transform hover:scale-125 cursor-help">

@@ -41,23 +41,25 @@
             </div>
         </div>
         <div
-            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-sdg-frontrunner transition-colors">
-            <div class="text-4xl font-black mb-2 text-sdg-frontrunner">{{ $onTrackCount + $achievedCount }}</div>
+            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-sdg-achieved transition-colors">
+            <div class="text-4xl font-black mb-2 text-sdg-achieved">{{ $achievedCount }}</div>
             <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest">
-                {{ __('Front Runner/Achieved') }}
+                {{ __('SDG Achieved') }}
             </div>
         </div>
         <div
-            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-sdg-performer transition-colors">
-            <div class="text-4xl font-black mb-2 text-sdg-performer">
-                {{ $totalIndicators - ($onTrackCount + $achievedCount + $atRiskCount) }}
+            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-sdg-challenges transition-colors">
+            <div class="text-4xl font-black mb-2 text-sdg-challenges">
+                {{ $onTrackCount }}
             </div>
-            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest">{{ __('Performers') }}</div>
+            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest">{{ __('Challenges Remain') }}
+            </div>
         </div>
         <div
-            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-sdg-aspirant transition-colors">
-            <div class="text-4xl font-black mb-2 text-sdg-aspirant">{{ $atRiskCount }}</div>
-            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest">{{ __('Aspirants') }}</div>
+            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-sdg-major transition-colors">
+            <div class="text-4xl font-black mb-2 text-sdg-major">{{ $atRiskCount }}</div>
+            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest">{{ __('Major Challenges') }}
+            </div>
         </div>
     </div>
 

@@ -122,34 +122,34 @@ class MunicipalityDetail extends Component
 
     private function getPerformanceLabelForScore($score)
     {
-        if ($score >= 100)
-            return __('Achiever');
+        if ($score >= 85)
+            return __('SDG Achieved');
         if ($score >= 65)
-            return __('Front Runner');
+            return __('Challenges Remain');
         if ($score >= 50)
-            return __('Performer');
-        return __('Aspirant');
+            return __('Significant Challenges');
+        return __('Major Challenges');
     }
 
     private function getPerformanceColorForScore($score)
     {
-        if ($score >= 100)
-            return '#2e3192';
+        if ($score >= 85)
+            return '#28a745'; // Green
         if ($score >= 65)
-            return '#28a745';
+            return '#ffc107'; // Yellow
         if ($score >= 50)
-            return '#ffc107';
-        return '#dc3545';
+            return '#fd7e14'; // Orange
+        return '#dc3545';     // Red
     }
 
     private function getPerformanceBgClassForScore($score)
     {
-        if ($score >= 100)
-            return 'bg-sdg-achiever';
+        if ($score >= 85)
+            return 'bg-sdg-achieved';
         if ($score >= 65)
-            return 'bg-sdg-frontrunner';
+            return 'bg-sdg-challenges';
         if ($score >= 50)
-            return 'bg-sdg-performer';
-        return 'bg-sdg-aspirant';
+            return 'bg-sdg-significant';
+        return 'bg-sdg-major';
     }
 }

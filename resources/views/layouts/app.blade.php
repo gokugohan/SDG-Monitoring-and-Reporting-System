@@ -35,7 +35,8 @@
                     <div class="flex items-center gap-2">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                         <p class="text-[9px] font-bold text-gray-400 uppercase tracking-[0.2em]">
-                            {{ __('Decade of Action & Monitoring') }}</p>
+                            {{ __('Decade of Action & Monitoring') }}
+                        </p>
                     </div>
                 </div>
 
@@ -54,7 +55,7 @@
                             <span
                                 class="text-[8px] font-black uppercase text-gray-400 block leading-tight tracking-widest">{{ __('Status') }}</span>
                             <span
-                                class="text-[10px] font-black uppercase text-indigo-600 px-2 py-0.5 bg-indigo-50 border border-indigo-100 rounded-md">{{ __('Performer') }}</span>
+                                class="text-[10px] font-black uppercase px-2 py-0.5 border rounded-md {{ \App\Models\Sdg::getGlobalPerformanceColorClass() }}">{{ \App\Models\Sdg::getGlobalPerformanceLabel() }}</span>
                         </div>
                     </div>
 

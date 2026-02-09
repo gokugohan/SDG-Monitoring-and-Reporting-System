@@ -26,15 +26,11 @@
         --sdg-16: #00689D;
         --sdg-17: #19486A;
 
-        /* Performance Classifications - NITI Aayog Reference */
-        --sdg-aspirant: #e60000;
-        /* 0-49 Red */
-        --sdg-performer: #ffa500;
-        /* 50-64 Amber */
-        --sdg-frontrunner: #008000;
-        /* 65-99 Green */
-        --sdg-achiever: #2e3192;
-        /* 100 Blue/Purple */
+        /* Performance Classifications - Global SDG Index (SDSN) Reference */
+        --sdg-major: #dc3545;       /* 0-49 Red */
+        --sdg-significant: #fd7e14; /* 50-64 Orange */
+        --sdg-challenges: #ffc107;  /* 65-84 Yellow */
+        --sdg-achieved: #28a745;    /* 85-100 Green */
     }
 
     body {
@@ -63,56 +59,56 @@
 }
 
 @layer components {
-    .bg-sdg-aspirant {
-        background-color: var(--sdg-aspirant);
+    .bg-sdg-major {
+        background-color: var(--sdg-major);
         color: white;
     }
 
-    .bg-sdg-performer {
-        background-color: var(--sdg-performer);
+    .bg-sdg-significant {
+        background-color: var(--sdg-significant);
         color: white;
     }
 
-    .bg-sdg-frontrunner {
-        background-color: var(--sdg-frontrunner);
+    .bg-sdg-challenges {
+        background-color: var(--sdg-challenges);
         color: white;
     }
 
-    .bg-sdg-achiever {
-        background-color: var(--sdg-achiever);
+    .bg-sdg-achieved {
+        background-color: var(--sdg-achieved);
         color: white;
     }
 
-    .text-sdg-aspirant {
-        color: var(--sdg-aspirant);
+    .text-sdg-major {
+        color: var(--sdg-major);
     }
 
-    .text-sdg-performer {
-        color: var(--sdg-performer);
+    .text-sdg-significant {
+        color: var(--sdg-significant);
     }
 
-    .text-sdg-frontrunner {
-        color: var(--sdg-frontrunner);
+    .text-sdg-challenges {
+        color: var(--sdg-challenges);
     }
 
-    .text-sdg-achiever {
-        color: var(--sdg-achiever);
+    .text-sdg-achieved {
+        color: var(--sdg-achieved);
     }
 
-    .border-sdg-aspirant {
-        border-color: var(--sdg-aspirant);
+    .border-sdg-major {
+        border-color: var(--sdg-major);
     }
 
-    .border-sdg-performer {
-        border-color: var(--sdg-performer);
+    .border-sdg-significant {
+        border-color: var(--sdg-significant);
     }
 
-    .border-sdg-frontrunner {
-        border-color: var(--sdg-frontrunner);
+    .border-sdg-challenges {
+        border-color: var(--sdg-challenges);
     }
 
-    .border-sdg-achiever {
-        border-color: var(--sdg-achiever);
+    .border-sdg-achieved {
+        border-color: var(--sdg-achieved);
     }
 
     /* Glass Effects */

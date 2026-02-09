@@ -119,14 +119,14 @@ class Indicator extends Model
         $score = $this->progress_to_target;
 
         if ($score === null)
-            return 'No Data';
-        if ($score >= 100)
-            return 'Achiever';
+            return __('No Data');
+        if ($score >= 85)
+            return __('SDG Achieved');
         if ($score >= 65)
-            return 'Front Runner';
+            return __('Challenges Remain');
         if ($score >= 50)
-            return 'Performer';
-        return 'Aspirant';
+            return __('Significant Challenges');
+        return __('Major Challenges');
     }
 
     /**
@@ -138,13 +138,13 @@ class Indicator extends Model
 
         if ($score === null)
             return 'bg-gray-100 text-gray-400';
-        if ($score >= 100)
-            return 'bg-sdg-achiever';
+        if ($score >= 85)
+            return 'bg-sdg-achieved';
         if ($score >= 65)
-            return 'bg-sdg-frontrunner';
+            return 'bg-sdg-challenges';
         if ($score >= 50)
-            return 'bg-sdg-performer';
-        return 'bg-sdg-aspirant';
+            return 'bg-sdg-significant';
+        return 'bg-sdg-major';
     }
 
     /**
