@@ -5,7 +5,7 @@
             <nav class="flex mb-10 animate-in fade-in slide-in-from-top-2 duration-500" aria-label="Breadcrumb">
                 <ol class="inline-flex items-center space-x-2 md:space-x-4">
                     <li>
-                        <a href="{{ route('admin.indicators.index') }}"
+                        <a href="{{ route('admin.indicators.index') }}" wire:navigate
                             class="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-indigo-600 transition-colors">Indicator
                             Registry</a>
                     </li>
@@ -179,12 +179,14 @@
                                     <td class="px-6 py-6">
                                         <p
                                             class="text-[10px] font-bold text-gray-500 italic max-w-xs group-hover:text-gray-900 transition-colors line-clamp-1">
-                                            {{ $dp->source_document }}</p>
+                                            {{ $dp->source_document }}
+                                        </p>
                                     </td>
                                     <td class="px-8 py-6 text-right whitespace-nowrap">
                                         <div
                                             class="flex justify-end items-center gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
                                             <a href="{{ route('admin.data-points.edit', ['indicatorId' => $indicator->id, 'dataPointId' => $dp->id]) }}"
+                                                wire:navigate
                                                 class="p-2.5 bg-indigo-50 text-indigo-600 dark:bg-indigo-950/30 dark:text-indigo-400 rounded-xl hover:bg-indigo-600 hover:text-white transition-all shadow-sm"
                                                 title="Edit Data Record">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

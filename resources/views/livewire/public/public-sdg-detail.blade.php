@@ -134,7 +134,7 @@
             <!-- Indicator Cards -->
             <div class="grid grid-cols-1 gap-6">
                 @forelse($sdg->indicators as $indicator)
-                    <a href="{{ route('public.indicators.show', $indicator->id) }}" class="group block"
+                    <a href="{{ route('public.indicators.show', $indicator->id) }}" wire:navigate class="group block"
                         wire:key="indicator-{{ $indicator->id }}">
                         <div
                             class="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-[2.5rem] p-4 pr-10 shadow-xl shadow-gray-200/40 dark:shadow-none hover:shadow-2xl hover:scale-[1.01] hover:border-indigo-500 transition-all duration-500">
@@ -296,7 +296,7 @@
                                     </td>
                                     <td class="px-6 py-5">
                                         <a href="{{ route('public.municipalities.show', $ranking['municipality_id']) }}"
-                                            class="flex flex-col group/muni">
+                                            wire:navigate wire:navigate class="flex flex-col group/muni">
                                             <span
                                                 class="text-sm font-black text-gray-900 dark:text-gray-100 group-hover/muni:text-indigo-600 transition">{{ $ranking['municipality_name'] }}</span>
                                             <span

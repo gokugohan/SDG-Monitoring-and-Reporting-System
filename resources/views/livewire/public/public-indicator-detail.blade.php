@@ -1,12 +1,12 @@
 <div>
     <!-- Navigation Breadcrumb -->
     <div class="mb-10 flex items-center gap-3">
-        <a href="{{ route('home') }}"
+        <a href="{{ route('home') }}" wire:navigate
             class="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-indigo-600 transition">{{ __('Portal') }}</a>
         <svg class="w-3 h-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
         </svg>
-        <a href="{{ route('public.sdgs.detail', $indicator->sdg_id) }}"
+        <a href="{{ route('public.sdgs.detail', $indicator->sdg_id) }}" wire:navigate
             class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-indigo-600 transition">
             <img src="{{ asset('assets/images/sdgs/sdg-' . $indicator->sdg->number . '.png') }}"
                 class="w-5 h-5 rounded shadow-sm">
@@ -107,7 +107,8 @@
             <!-- Context Info -->
             <div class="px-6">
                 <h4 class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-4">
-                    {{ __('Metadata & Sources') }}</h4>
+                    {{ __('Metadata & Sources') }}
+                </h4>
                 <div class="space-y-6">
                     <div>
                         <span
@@ -123,7 +124,8 @@
                         <span
                             class="text-[10px] font-black uppercase text-indigo-600 block mb-1">{{ __('Frequency of Monitoring') }}</span>
                         <p class="text-sm font-bold text-gray-900 dark:text-gray-100">
-                            {{ __('Annual Collection Cycle') }}</p>
+                            {{ __('Annual Collection Cycle') }}
+                        </p>
                     </div>
                 </div>
             </div>
@@ -136,9 +138,10 @@
                 class="bg-white dark:bg-gray-900 rounded-[3rem] p-10 border border-gray-100 dark:border-gray-800 shadow-2xl shadow-gray-200/50 dark:shadow-none">
                 <div class="flex justify-between items-center mb-10">
                     <h3 class="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tighter">
-                        {{ __('Time Series Analysis') }}</h3>
+                        {{ __('Time Series Analysis') }}
+                    </h3>
                     <div class="flex items-center gap-4">
-                        <a href="{{ route('public.map', ['indicator' => $indicator->id]) }}"
+                        <a href="{{ route('public.map', ['indicator' => $indicator->id]) }}" wire:navigate
                             class="inline-flex items-center px-6 py-3 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-indigo-600 hover:text-white transition shadow-lg transition-transform hover:-translate-y-0.5">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -158,7 +161,8 @@
             <div
                 class="bg-white dark:bg-gray-900 rounded-[3rem] p-10 border border-gray-100 dark:border-gray-800 shadow-2xl shadow-gray-200/50 dark:shadow-none">
                 <h3 class="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tighter mb-8">
-                    {{ __('Data points breakdown') }}</h3>
+                    {{ __('Data points breakdown') }}
+                </h3>
                 <div class="overflow-hidden border border-gray-50 dark:border-gray-800 rounded-3xl">
                     <table class="w-full text-left border-collapse">
                         <thead>
@@ -203,7 +207,7 @@
 
     <!-- Footer Action -->
     <div class="mt-16 flex justify-center pb-20">
-        <a href="{{ route('public.sdgs.detail', $indicator->sdg_id) }}"
+        <a href="{{ route('public.sdgs.detail', $indicator->sdg_id) }}" wire:navigate
             class="group inline-flex items-center gap-4 px-10 py-5 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-[2rem] shadow-xl hover:shadow-2xl transition hover:-translate-y-1">
             <img src="{{ asset('assets/images/sdgs/sdg-' . $indicator->sdg->number . '.png') }}"
                 alt="SDG {{ $indicator->sdg->number }}" class="w-16 h-16 rounded-xl shadow-lg">

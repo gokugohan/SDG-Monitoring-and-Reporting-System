@@ -104,7 +104,7 @@
 
         <div class="{{ $viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8' : 'space-y-6' }}">
             @forelse($indicators as $indicator)
-                <a href="{{ route('public.indicators.show', $indicator->id) }}" class="block group">
+                <a href="{{ route('public.indicators.show', $indicator->id) }}" wire:navigate class="block group">
                     <div
                         class="bg-white dark:bg-gray-900 rounded-[2.5rem] p-8 border border-gray-100 dark:border-gray-800 hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 relative overflow-hidden">
                         <!-- Goal Badge & Sector -->

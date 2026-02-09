@@ -11,7 +11,7 @@
                         System-wide tracking and metric configuration
                     </p>
                 </div>
-                <a href="{{ route('admin.indicators.create') }}"
+                <a href="{{ route('admin.indicators.create') }}" wire:navigate
                     class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-500/20 transition-all hover:-translate-y-0.5 active:scale-95">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
@@ -150,6 +150,7 @@
                                         <div
                                             class="flex justify-end items-center gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
                                             <a href="{{ route('admin.indicators.data-points', $indicator->id) }}"
+                                                wire:navigate
                                                 class="p-2.5 bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400 rounded-xl hover:bg-emerald-600 hover:text-white transition-all shadow-sm"
                                                 title="Manage Data Points">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -157,7 +158,7 @@
                                                         d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                                                 </svg>
                                             </a>
-                                            <a href="{{ route('admin.indicators.edit', $indicator->id) }}"
+                                            <a href="{{ route('admin.indicators.edit', $indicator->id) }}" wire:navigate
                                                 class="p-2.5 bg-indigo-50 text-indigo-600 dark:bg-indigo-950/30 dark:text-indigo-400 rounded-xl hover:bg-indigo-600 hover:text-white transition-all shadow-sm"
                                                 title="Edit Master Record">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

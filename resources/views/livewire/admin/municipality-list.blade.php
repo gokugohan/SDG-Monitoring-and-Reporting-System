@@ -9,7 +9,7 @@
                 Municipalities & Administrative Spatial Divisions
             </p>
         </div>
-        <a href="{{ route('admin.municipalities.create') }}"
+        <a href="{{ route('admin.municipalities.create') }}" wire:navigate
             class="inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-500/20 transition-all hover:scale-105 active:scale-95">
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
@@ -66,8 +66,8 @@
                             <td class="px-8 py-5 text-center">
                                 <code
                                     class="text-[11px] font-black bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-gray-500 uppercase tracking-tighter">
-                                        {{ $municipality->code }}
-                                    </code>
+                                            {{ $municipality->code }}
+                                        </code>
                             </td>
                             <td class="px-8 py-5 text-center">
                                 <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest italic">
@@ -87,7 +87,7 @@
                             </td>
                             <td class="px-8 py-5 text-right">
                                 <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <a href="{{ route('admin.municipalities.edit', $municipality->id) }}"
+                                    <a href="{{ route('admin.municipalities.edit', $municipality->id) }}" wire:navigate
                                         class="p-2 bg-white dark:bg-gray-800 rounded-lg border border-gray-100 dark:border-gray-700 text-gray-400 hover:text-indigo-600 hover:border-indigo-100 transition-all shadow-sm">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

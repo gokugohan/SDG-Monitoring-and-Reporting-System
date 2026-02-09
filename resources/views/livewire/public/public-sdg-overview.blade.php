@@ -133,7 +133,7 @@
 
                                 <!-- Action -->
                                 <td class="px-8 py-7 text-right">
-                                    <a href="{{ route('public.sdgs.detail', $sdg->id) }}"
+                                    <a href="{{ route('public.sdgs.detail', $sdg->id) }}" wire:navigate
                                         class="inline-flex items-center gap-2.5 px-6 py-2.5 bg-gray-950 dark:bg-white text-white dark:text-gray-900 rounded-2xl text-[10px] font-black uppercase tracking-[0.15em] hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:text-white transition-all duration-300 shadow-xl shadow-gray-300/30 dark:shadow-none hover:-translate-y-1">
                                         {{ __('Deep Dive') }}
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -152,7 +152,7 @@
         {{-- Card View --}}
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-6 mb-12">
             @foreach ($sdgs as $sdg)
-                <a href="{{ route('public.sdgs.detail', $sdg->id) }}"
+                <a href="{{ route('public.sdgs.detail', $sdg->id) }}" wire:navigate
                     class="group block bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none hover:shadow-2xl hover:shadow-indigo-500/20 transition-all duration-500 overflow-hidden hover:-translate-y-2 animate-in fade-in slide-in-from-bottom-4 duration-700"
                     style="animation-delay: {{ $loop->index * 50 }}ms; animation-fill-mode: both;">
 

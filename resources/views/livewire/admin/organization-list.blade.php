@@ -11,7 +11,7 @@
                         Organization Registry & Data Governance
                     </p>
                 </div>
-                <a href="{{ route('admin.organizations.create') }}"
+                <a href="{{ route('admin.organizations.create') }}" wire:navigate
                     class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-500/20 transition-all hover:-translate-y-0.5 active:scale-95">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
@@ -102,7 +102,7 @@
                                     <td class="px-8 py-6 text-right whitespace-nowrap">
                                         <div
                                             class="flex justify-end items-center gap-2 opacity-40 group-hover:opacity-100 transition-opacity">
-                                            <a href="{{ route('admin.organizations.edit', $org->id) }}"
+                                            <a href="{{ route('admin.organizations.edit', $org->id) }}" wire:navigate
                                                 class="p-2.5 bg-indigo-50 text-indigo-600 dark:bg-indigo-950/30 dark:text-indigo-400 rounded-xl hover:bg-indigo-600 hover:text-white transition-all shadow-sm"
                                                 title="Edit Partner">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -61,7 +61,7 @@
                         <p class="text-xs text-indigo-100 font-bold opacity-80 mb-6 uppercase tracking-widest">Execute
                             next data entry cycle</p>
                     </div>
-                    <a href="{{ route('contributor.data-entry') }}"
+                    <a href="{{ route('contributor.data-entry') }}" wire:navigate
                         class="inline-flex items-center justify-center bg-white text-indigo-600 px-8 py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-gray-50 transition-all shadow-xl active:scale-95">
                         Initialize submission →
                     </a>

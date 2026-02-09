@@ -11,7 +11,7 @@
                         System Access Control & Personnel Directory
                     </p>
                 </div>
-                <a href="{{ route('admin.users.create') }}"
+                <a href="{{ route('admin.users.create') }}" wire:navigate
                     class="inline-flex items-center gap-2 px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-500/20 transition-all hover:-translate-y-0.5 active:scale-95">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
@@ -85,7 +85,8 @@
                                 <div class="flex flex-col">
                                     <h4
                                         class="text-sm font-black text-gray-900 dark:text-gray-100 tracking-tight leading-none group-hover:text-indigo-600 transition-colors">
-                                        {{ $user->name }}</h4>
+                                        {{ $user->name }}
+                                    </h4>
                                     <span
                                         class="text-[9px] font-bold text-gray-400 uppercase tracking-[0.15em] mt-1.5 opacity-60">{{ $user->email }}</span>
                                 </div>
@@ -107,7 +108,7 @@
 
                         <div
                             class="flex justify-between items-center pt-5 border-t border-gray-100 dark:border-gray-800 opacity-60 group-hover:opacity-100 transition-opacity">
-                            <a href="{{ route('admin.users.edit', $user->id) }}"
+                            <a href="{{ route('admin.users.edit', $user->id) }}" wire:navigate
                                 class="text-[9px] font-black uppercase tracking-widest text-indigo-600 hover:text-indigo-700 transition-colors px-4 py-2 bg-indigo-50 dark:bg-indigo-950/30 rounded-lg">
                                 Configure Profile
                             </a>

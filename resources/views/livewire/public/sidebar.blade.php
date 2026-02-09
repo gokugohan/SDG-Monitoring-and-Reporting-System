@@ -1,7 +1,7 @@
 <div
     class="fixed left-0 top-0 h-full w-20 bg-white dark:bg-gray-950 border-r border-gray-200 dark:border-gray-800 flex flex-col items-center py-6 z-50">
     <!-- Brand / Home -->
-    <a href="{{ route('home') }}"
+    <a href="{{ route('home') }}" wire:navigate
         class="mb-8 p-3 bg-indigo-600 rounded-2xl shadow-lg shadow-indigo-200 dark:shadow-none hover:scale-110 transition group relative">
         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -14,7 +14,7 @@
     <!-- SDG Icon List (Scrollable) -->
     <div class="flex-1 overflow-y-auto no-scrollbar py-2 px-3 w-full flex flex-col items-center gap-3">
         @foreach($sdgs as $sdg)
-            <a href="{{ route('public.sdgs.detail', $sdg->id) }}"
+            <a href="{{ route('public.sdgs.detail', $sdg->id) }}" wire:navigate
                 class="group relative w-12 h-12 flex items-center justify-center rounded-xl transition-all duration-300 hover:scale-110 {{ request()->is('sdgs/' . $sdg->id) ? 'shadow-lg ring-2 ring-offset-2 ring-gray-200 dark:ring-gray-700 scale-105' : 'opacity-80 hover:opacity-100' }}">
                 <img src="{{ asset('assets/images/sdgs/sdg-' . $sdg->number . '.png') }}" alt="{{ $sdg->title }}"
                     class="w-full h-full object-cover rounded-xl transform transition-transform group-hover:scale-105">
@@ -32,7 +32,7 @@
     </div>
 
     <!-- Search Tool -->
-    <a href="{{ route('public.search') }}"
+    <a href="{{ route('public.search') }}" wire:navigate
         class="mt-4 p-4 text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 transition group relative">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -43,7 +43,7 @@
     </a>
 
     <!-- Map Tool -->
-    <a href="{{ route('public.map') }}"
+    <a href="{{ route('public.map') }}" wire:navigate
         class="p-4 text-gray-500 hover:text-emerald-600 dark:text-gray-400 dark:hover:text-emerald-400 transition group relative">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -72,7 +72,7 @@
     <!-- User / Auth -->
     <div class="mt-auto py-6 border-t border-gray-100 dark:border-gray-800 w-full flex flex-col items-center gap-4">
         @auth
-            <a href="{{ route('dashboard') }}" class="group relative">
+            <a href="{{ route('dashboard') }}" wire:navigate class="group relative">
                 <div class="p-3 text-gray-400 hover:text-blue-500 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -83,7 +83,7 @@
                     class="absolute left-full ml-4 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">{{ __('Dashboard') }}</span>
             </a>
         @else
-            <a href="{{ route('login') }}" class="group relative">
+            <a href="{{ route('login') }}" wire:navigate class="group relative">
                 <div class="p-3 text-gray-400 hover:text-blue-500 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

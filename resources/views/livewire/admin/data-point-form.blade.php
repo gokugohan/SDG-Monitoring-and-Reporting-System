@@ -163,7 +163,7 @@
                     <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Awaiting Data Commitment</p>
                 </div>
                 <div class="flex gap-4">
-                    <a href="{{ route('admin.indicators.data-points', $indicator->id) }}"
+                    <a href="{{ route('admin.indicators.data-points', $indicatorId) }}" wire:navigate
                         class="px-8 py-4 bg-gray-100 hover:bg-gray-200 text-gray-500 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all">Cancel</a>
                     <button type="submit"
                         class="px-12 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-500/20 transition-all hover:scale-105 active:scale-95">

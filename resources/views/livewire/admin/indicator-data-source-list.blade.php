@@ -9,7 +9,7 @@
                 Metric Authority & Data Source Governance Registry
             </p>
         </div>
-        <a href="{{ route('admin.indicator-data-sources.create') }}"
+        <a href="{{ route('admin.indicator-data-sources.create') }}" wire:navigate
             class="inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-indigo-500/20 transition-all hover:scale-105 active:scale-95">
             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
@@ -94,7 +94,7 @@
                             </td>
                             <td class="px-8 py-5 text-right">
                                 <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <a href="{{ route('admin.indicator-data-sources.edit', $source->id) }}"
+                                    <a href="{{ route('admin.indicator-data-sources.edit', $source->id) }}" wire:navigate
                                         class="p-2 bg-white dark:bg-gray-800 rounded-lg border border-gray-100 dark:border-gray-700 text-gray-400 hover:text-indigo-600 hover:border-indigo-100 transition-all shadow-sm">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

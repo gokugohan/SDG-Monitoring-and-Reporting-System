@@ -2,7 +2,7 @@
     <div class="max-w-7xl mx-auto">
         <!-- Header Section -->
         <div class="mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
-            <a href="{{ route('contributor.dashboard') }}"
+            <a href="{{ route('contributor.dashboard') }}" wire:navigate
                 class="inline-flex items-center text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-indigo-600 transition-all mb-4">
                 <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
@@ -75,7 +75,8 @@
                                     <option value="">Select organizational metric...</option>
                                     @foreach($indicators as $indicator)
                                         <option value="{{ $indicator->id }}">[{{ $indicator->code }}]
-                                            {{ $indicator->title }}</option>
+                                            {{ $indicator->title }}
+                                        </option>
                                     @endforeach
                                 </select>
                                 <div

@@ -1,7 +1,7 @@
 <div class="py-12 px-6 lg:px-10">
     <div class="max-w-4xl mx-auto">
         <div class="mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
-            <a href="{{ route('admin.users.index') }}"
+            <a href="{{ route('admin.users.index') }}" wire:navigate
                 class="inline-flex items-center text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-indigo-600 transition-all mb-4">
                 <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
@@ -148,7 +148,7 @@
                     System access implies adherence to data governance policies and institutional security protocols.
                 </p>
                 <div class="flex gap-4">
-                    <a href="{{ route('admin.users.index') }}"
+                    <a href="{{ route('admin.users.index') }}" wire:navigate
                         class="px-8 py-4 bg-gray-100 hover:bg-gray-200 text-gray-500 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all">Cancel</a>
                     <button type="submit"
                         class="px-10 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-indigo-500/20 transition-all hover:scale-105 active:scale-95">

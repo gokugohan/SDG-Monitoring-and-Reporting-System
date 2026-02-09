@@ -6,7 +6,7 @@
         : 'flex items-center gap-3 px-5 py-3.5 text-gray-400 hover:text-white hover:bg-indigo-500/10 rounded-2xl font-black text-[11px] uppercase tracking-widest transition-all border-l-4 border-transparent';
 @endphp
 
-<a href="{{ $href }}" {{ $attributes->merge(['class' => $classes]) }}>
+<a href="{{ $href }}" wire:navigate {{ $attributes->merge(['class' => $classes]) }}>
     <span class="text-lg opacity-80">{{ $icon }}</span>
     <span>{{ $slot }}</span>
 </a>

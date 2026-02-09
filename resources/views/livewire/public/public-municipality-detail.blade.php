@@ -55,7 +55,7 @@
         </h3>
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-9 gap-4">
             @foreach($sdgs as $sdg)
-                <a href="{{ route('public.sdgs.detail', $sdg['id']) }}" class="group">
+                <a href="{{ route('public.sdgs.detail', $sdg['id']) }}" wire:navigate class="group">
                     <div
                         class="bg-white dark:bg-gray-900 p-4 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none transition-all duration-300 group-hover:shadow-xl group-hover:scale-105 group-hover:border-indigo-500 text-center relative overflow-hidden">
                         <div class="absolute top-0 left-0 w-full h-1 {{ $sdg['performance_bg_class'] }}"></div>
@@ -145,7 +145,7 @@
                                     class="w-8 h-8 rounded shadow-sm">
                             </td>
                             <td class="px-6 py-5">
-                                <a href="{{ route('public.indicators.show', $indicator->id) }}" class="flex flex-col group">
+                                <a href="{{ route('public.indicators.show', $indicator->id) }}" wire:navigate class="flex flex-col group">
                                     <span
                                         class="text-sm font-black text-gray-900 dark:text-gray-100 group-hover:text-indigo-600 transition">{{ $indicator->title }}</span>
                                     <span
