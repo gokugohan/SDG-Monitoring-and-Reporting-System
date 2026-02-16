@@ -1,86 +1,72 @@
 <div>
-    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-            <div class="flex items-center gap-4 mb-4">
+            <div class="flex items-center gap-4 mb-3">
                 <img src="{{ asset('assets/images/sdgs/sdg-' . $sdg->number . '.png') }}" alt="{{ $sdg->title }}"
-                    class="w-20 h-20 rounded-2xl shadow-2xl transform transition-transform hover:scale-105">
+                    class="w-14 h-14 rounded-xl shadow-sm">
                 <div>
-                    <h2 class="text-4xl font-black text-gray-900 dark:text-gray-100 uppercase tracking-tighter">
+                    <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
                         {{ $sdg->title }}
                     </h2>
-                    <p class="text-sm font-bold text-gray-400 uppercase tracking-widest mt-1">
-                        {{ __('Goal Specific Performance Monitoring') }}
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                        {{ __('Goal performance monitoring') }}
                     </p>
                 </div>
             </div>
-            <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-3xl font-medium">
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed max-w-3xl">
                 {{ $sdg->description }}
             </p>
         </div>
 
-        <div
-            class="flex items-center gap-4 bg-white dark:bg-gray-900 px-6 py-4 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none">
+        <div class="flex items-center gap-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-5 py-3 shadow-sm">
             <div class="text-right">
-                <div class="text-[10px] font-black uppercase text-gray-400 mb-1">{{ __('Composite Score') }}</div>
-                <div class="text-3xl font-black text-indigo-600 leading-none">{{ round($sdg->composite_score) }}</div>
+                <div class="text-xs font-medium text-gray-500">{{ __('Composite Score') }}</div>
+                <div class="text-2xl font-semibold tabular-nums text-indigo-600 leading-none mt-0.5">{{ round($sdg->composite_score) }}</div>
             </div>
-            <div class="h-10 w-[1px] bg-gray-100 dark:bg-gray-800 mx-2"></div>
-            <span
-                class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest text-white {{ $sdg->performance_color_class }}">
+            <div class="h-8 w-px bg-gray-200 dark:bg-gray-700"></div>
+            <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium text-white {{ $sdg->performance_color_class }}">
                 {{ $sdg->performance_label }}
             </span>
         </div>
     </div>
 
     <!-- Summary Stats Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-        <div
-            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-indigo-500 transition-colors">
-            <div class="text-4xl font-black mb-2 text-gray-900 dark:text-gray-100">{{ $totalIndicators }}</div>
-            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest">{{ __('Total Indicators') }}
-            </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+        <div class="rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 p-5 text-center">
+            <div class="text-2xl font-semibold tabular-nums text-gray-900 dark:text-gray-100 mb-1">{{ $totalIndicators }}</div>
+            <div class="text-xs font-medium text-gray-500">{{ __('Total Indicators') }}</div>
         </div>
-        <div
-            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-sdg-achieved transition-colors">
-            <div class="text-4xl font-black mb-2 text-sdg-achieved">{{ $achievedCount }}</div>
-            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest">
-                {{ __('SDG Achieved') }}
-            </div>
+        <div class="rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 p-5 text-center">
+            <div class="text-2xl font-semibold tabular-nums text-sdg-achieved mb-1">{{ $achievedCount }}</div>
+            <div class="text-xs font-medium text-gray-500">{{ __('SDG Achieved') }}</div>
         </div>
-        <div
-            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-sdg-challenges transition-colors">
-            <div class="text-4xl font-black mb-2 text-sdg-challenges">
-                {{ $onTrackCount }}
-            </div>
-            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest">{{ __('Challenges Remain') }}
-            </div>
+        <div class="rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 p-5 text-center">
+            <div class="text-2xl font-semibold tabular-nums text-sdg-challenges mb-1">{{ $onTrackCount }}</div>
+            <div class="text-xs font-medium text-gray-500">{{ __('Challenges Remain') }}</div>
         </div>
-        <div
-            class="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none text-center group hover:border-sdg-major transition-colors">
-            <div class="text-4xl font-black mb-2 text-sdg-major">{{ $atRiskCount }}</div>
-            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest">{{ __('Major Challenges') }}
-            </div>
+        <div class="rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 p-5 text-center">
+            <div class="text-2xl font-semibold tabular-nums text-sdg-major mb-1">{{ $atRiskCount }}</div>
+            <div class="text-xs font-medium text-gray-500">{{ __('Major Challenges') }}</div>
         </div>
     </div>
 
     {{-- Goal-wise Performance Chart --}}
-    <div
-        class="mb-12 bg-white dark:bg-gray-900 p-10 rounded-[3rem] border border-gray-100 dark:border-gray-800 shadow-xl shadow-gray-100/50 dark:shadow-none">
-        <div class="flex items-center justify-between mb-8">
+    <div class="mb-10 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 p-6">
+        <div class="flex items-center justify-between mb-6">
             <div>
-                <h3 class="text-2xl font-black text-gray-900 dark:text-gray-100 uppercase tracking-tighter">
+                <h3 class="text-lg font-semibold text-gray-950 dark:text-white">
                     {{ __('Goal-wise Performance') }}
                 </h3>
-                <p class="text-sm font-bold text-gray-400 uppercase tracking-widest mt-1">
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                     {{ __('Composite Score Trends (2022-2024)') }}
                 </p>
             </div>
-            <div class="flex items-center gap-2 text-xs font-black uppercase text-gray-400">
+            <div class="flex items-center gap-2 text-xs font-medium text-gray-500">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>
-                <span>{{ __('Year-over-Year Analysis') }}</span>
+                <span>{{ __('Year-over-Year') }}</span>
             </div>
         </div>
         <div class="relative h-80">
@@ -89,40 +75,39 @@
     </div>
 
     {{-- Tabs Section --}}
-    <div x-data="{ activeTab: 'indicators' }" class="mb-12">
-        <div class="flex items-center gap-4 mb-8 bg-gray-50/50 dark:bg-gray-800/30 p-2 rounded-3xl w-fit">
+    <div x-data="{ activeTab: 'indicators' }" class="mb-10">
+        <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-1 flex gap-1 w-fit mb-6">
             <button @click="activeTab = 'indicators'"
-                :class="activeTab === 'indicators' ? 'bg-white dark:bg-gray-900 text-indigo-600 shadow-xl shadow-gray-200/50 dark:shadow-none' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-200'"
-                class="px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-300">
+                :class="activeTab === 'indicators' ? 'bg-indigo-600 text-white rounded-md px-3 py-1.5 text-xs font-medium' : 'text-gray-600 dark:text-gray-400 rounded-md px-3 py-1.5 text-xs font-medium hover:bg-gray-50'"
+                class="transition">
                 {{ __('Indicators') }}
             </button>
             <button @click="activeTab = 'rankings'"
-                :class="activeTab === 'rankings' ? 'bg-white dark:bg-gray-900 text-indigo-600 shadow-xl shadow-gray-200/50 dark:shadow-none' : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-200'"
-                class="px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-300">
+                :class="activeTab === 'rankings' ? 'bg-indigo-600 text-white rounded-md px-3 py-1.5 text-xs font-medium' : 'text-gray-600 dark:text-gray-400 rounded-md px-3 py-1.5 text-xs font-medium hover:bg-gray-50'"
+                class="transition">
                 {{ __('Municipality Rankings') }}
             </button>
         </div>
 
         {{-- Indicators Tab --}}
-        <div x-show="activeTab === 'indicators'" x-cloak x-transition:enter="transition ease-out duration-300"
-            x-transition:enter-start="opacity-0 transform translate-y-4"
-            x-transition:enter-end="opacity-100 transform translate-y-0">
+        <div x-show="activeTab === 'indicators'" x-cloak x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
             <!-- Search & Filter Area -->
-            <div class="flex flex-col md:flex-row gap-6 mb-10">
+            <div class="flex flex-col md:flex-row gap-4 mb-6">
                 <div class="relative flex-1" wire:key="search-container">
-                    <div class="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                     </div>
                     <input type="text" wire:model.live="search"
                         placeholder="{{ __('Search indicator code or title...') }}"
-                        class="w-full bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl pl-14 pr-6 py-5 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition font-bold shadow-xl shadow-gray-100/30 dark:shadow-none">
+                        class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-9 pr-4 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
                 </div>
-                <div class="md:w-72">
+                <div class="md:w-60">
                     <select wire:model.live="filterStatus"
-                        class="w-full bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl px-8 py-5 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition font-bold shadow-xl shadow-gray-100/30 dark:shadow-none appearance-none">
+                        class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
                         <option value="">{{ __('All Statuses') }}</option>
                         @foreach($statuses as $status)
                             <option value="{{ $status->id }}">{{ __($status->name) }}</option>
@@ -132,75 +117,58 @@
             </div>
 
             <!-- Indicator Cards -->
-            <div class="grid grid-cols-1 gap-6">
+            <div class="grid grid-cols-1 gap-4">
                 @forelse($sdg->indicators as $indicator)
                     <a href="{{ route('public.indicators.show', $indicator->id) }}" wire:navigate class="group block"
                         wire:key="indicator-{{ $indicator->id }}">
-                        <div
-                            class="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-[2.5rem] p-4 pr-10 shadow-xl shadow-gray-200/40 dark:shadow-none hover:shadow-2xl hover:scale-[1.01] hover:border-indigo-500 transition-all duration-500">
-                            <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 p-4 hover:shadow-md hover:border-indigo-400 transition-all">
+                            <div class="flex flex-col md:flex-row items-center gap-6">
                                 <!-- Left Info -->
-                                <div class="flex-1 flex items-center gap-8">
-                                    <div
-                                        class="w-24 h-24 rounded-[2rem] bg-gray-50 dark:bg-gray-800/50 flex flex-col items-center justify-center shrink-0 border border-gray-100 dark:border-gray-700">
-                                        <span
-                                            class="text-[10px] font-black uppercase text-gray-400 mb-1">{{ __('Indicator') }}</span>
-                                        <span
-                                            class="text-xl font-black text-indigo-600 leading-none">{{ $indicator->code }}</span>
+                                <div class="flex-1 flex items-center gap-5">
+                                    <div class="w-16 h-16 rounded-xl bg-gray-50 dark:bg-gray-900 flex flex-col items-center justify-center shrink-0 border border-gray-100 dark:border-gray-700">
+                                        <span class="text-xs font-medium text-gray-500 mb-0.5">{{ __('Code') }}</span>
+                                        <span class="text-base font-semibold text-indigo-600 leading-none">{{ $indicator->code }}</span>
                                     </div>
 
                                     <div>
-                                        <h4
-                                            class="text-xl font-black text-gray-900 dark:text-gray-100 group-hover:text-indigo-600 transition tracking-tight">
+                                        <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover:text-indigo-600 transition">
                                             {{ $indicator->title }}
                                         </h4>
-                                        <div class="flex items-center gap-4 mt-3">
-                                            <span
-                                                class="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-[10px] font-black uppercase tracking-widest text-gray-500">{{ __($indicator->category->name ?? 'Policy') }}</span>
-                                            <span class="text-xs font-bold text-gray-400">{{ __('Target Year:') }}
-                                                <span
-                                                    class="text-gray-900 dark:text-gray-200">{{ $indicator->target_year ?? '2030' }}</span></span>
+                                        <div class="flex items-center gap-3 mt-1.5">
+                                            <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-gray-200 dark:ring-gray-700 text-gray-500">{{ __($indicator->category->name ?? 'Policy') }}</span>
+                                            <span class="text-xs text-gray-400">{{ __('Target:') }}
+                                                <span class="text-gray-700 dark:text-gray-300">{{ $indicator->target_year ?? '2030' }}</span></span>
                                         </div>
                                     </div>
                                 </div>
 
                                 <!-- Right Stats -->
-                                <div class="flex items-center gap-12">
+                                <div class="flex items-center gap-8">
                                     <div class="text-center">
-                                        <div class="text-xs font-black uppercase tracking-widest text-gray-400 mb-1">
-                                            {{ __('Latest Value') }}
-                                        </div>
-                                        <div class="text-3xl font-black text-gray-900 dark:text-gray-100 leading-none">
+                                        <div class="text-xs font-medium text-gray-500 mb-0.5">{{ __('Latest Value') }}</div>
+                                        <div class="text-2xl font-semibold tabular-nums text-gray-900 dark:text-gray-100 leading-none">
                                             {{ $indicator->latestValue ?? '0.0' }}
                                         </div>
-                                        <div class="text-[10px] font-black uppercase text-gray-400 mt-1">
-                                            {{ __($indicator->unit ?? 'Unit') }}
-                                        </div>
+                                        <div class="text-xs text-gray-400 mt-0.5">{{ __($indicator->unit ?? 'Unit') }}</div>
                                     </div>
 
-                                    <div class="flex flex-col items-center gap-2">
-                                        <div class="text-[10px] font-black uppercase tracking-widest text-gray-400">
-                                            {{ __('Classification') }}
-                                        </div>
-                                        <span
-                                            class="px-5 py-2 rounded-2xl text-[10px] font-black uppercase tracking-widest text-white shadow-xl {{ $indicator->performance_color_class }}">
+                                    <div class="flex flex-col items-center gap-1">
+                                        <div class="text-xs font-medium text-gray-500">{{ __('Status') }}</div>
+                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium text-white {{ $indicator->performance_color_class }}">
                                             {{ $indicator->performance_label }}
                                         </span>
                                     </div>
 
-                                    <div
-                                        class="hidden lg:block w-48 bg-gray-100 dark:bg-gray-800 rounded-full h-3 overflow-hidden relative">
-                                        <div class="h-full rounded-full transition-all duration-1000 ease-out {{ $indicator->performance_color_class }}"
-                                            style="width: {{ min(100, $indicator->progress_to_target ?? 0) }}%"></div>
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <span
-                                                class="text-[8px] font-black text-white mix-blend-difference">{{ round($indicator->progress_to_target ?? 0) }}%</span>
+                                    <div class="hidden lg:block w-36">
+                                        <div class="h-2 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
+                                            <div class="h-full rounded-full {{ $indicator->performance_color_class }}"
+                                                style="width: {{ min(100, $indicator->progress_to_target ?? 0) }}%"></div>
                                         </div>
+                                        <div class="text-xs text-gray-400 text-center mt-1">{{ round($indicator->progress_to_target ?? 0) }}%</div>
                                     </div>
 
-                                    <div
-                                        class="w-12 h-12 rounded-2xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center group-hover:bg-indigo-600 transition-colors">
-                                        <svg class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"
+                                    <div class="w-9 h-9 rounded-lg bg-gray-50 dark:bg-gray-900 flex items-center justify-center group-hover:bg-indigo-600 transition-colors">
+                                        <svg class="w-4 h-4 text-gray-400 group-hover:text-white transition-colors"
                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -211,19 +179,17 @@
                         </div>
                     </a>
                 @empty
-                    <div
-                        class="text-center py-24 bg-white dark:bg-gray-900 rounded-[3rem] border-2 border-dashed border-gray-100 dark:border-gray-800">
-                        <div
-                            class="w-20 h-20 bg-gray-50 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
-                            <svg class="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="text-center py-16 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+                        <div class="w-14 h-14 bg-gray-50 dark:bg-gray-900 rounded-xl flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-7 h-7 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
                         </div>
-                        <h3 class="text-2xl font-black text-gray-900 dark:text-gray-100 uppercase tracking-tighter">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
                             {{ __('No Indicators Found') }}
                         </h3>
-                        <p class="text-gray-500 mt-2 font-bold uppercase text-[10px] tracking-widest pl-2">
+                        <p class="text-sm text-gray-500 mt-1">
                             {{ __('Try adjusting your filters or search terms') }}
                         </p>
                     </div>
@@ -232,111 +198,76 @@
         </div>
 
         {{-- Rankings Tab --}}
-        <div x-show="activeTab === 'rankings'" x-cloak x-transition:enter="transition ease-out duration-300"
-            x-transition:enter-start="opacity-0 transform translate-y-4"
-            x-transition:enter-end="opacity-100 transform translate-y-0">
-            <div
-                class="bg-white dark:bg-gray-900 p-10 rounded-[3rem] border border-gray-100 dark:border-gray-800 shadow-xl shadow-gray-100/50 dark:shadow-none">
-                <div class="flex items-center justify-between mb-8">
+        <div x-show="activeTab === 'rankings'" x-cloak x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100">
+            <div class="rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 p-6">
+                <div class="flex items-center justify-between mb-6">
                     <div>
-                        <h3 class="text-2xl font-black text-gray-900 dark:text-gray-100 uppercase tracking-tighter">
+                        <h3 class="text-lg font-semibold text-gray-950 dark:text-white">
                             {{ __('Regional Performance') }}
                         </h3>
-                        <p class="text-sm font-bold text-gray-400 uppercase tracking-widest mt-1">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                             {{ __('Ranking by Municipality') }}
                         </p>
                     </div>
-                    <div class="flex items-center gap-2 px-4 py-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-full">
-                        <span
-                            class="text-xs font-black uppercase text-indigo-600 dark:text-indigo-400">{{ __('2024 Data') }}</span>
+                    <div class="flex items-center gap-2 px-3 py-1.5 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg">
+                        <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400">{{ __('2024 Data') }}</span>
                     </div>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full">
                         <thead>
-                            <tr class="border-b-2 border-gray-100 dark:border-gray-800">
-                                <th
-                                    class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                                    {{ __('Rank') }}
-                                </th>
-                                <th
-                                    class="px-6 py-4 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                                    {{ __('Municipality') }}
-                                </th>
-                                <th
-                                    class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-400">
-                                    {{ __('Score 2024') }}
-                                </th>
-                                <th
-                                    class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-400">
-                                    {{ __('Score 2023') }}
-                                </th>
-                                <th
-                                    class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-400">
-                                    {{ __('Change') }}
-                                </th>
-                                <th
-                                    class="px-6 py-4 text-center text-[10px] font-black uppercase tracking-widest text-gray-400">
-                                    {{ __('Status') }}
-                                </th>
+                            <tr class="border-b border-gray-200 dark:border-gray-700">
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">{{ __('Rank') }}</th>
+                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">{{ __('Municipality') }}</th>
+                                <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">{{ __('Score 2024') }}</th>
+                                <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">{{ __('Score 2023') }}</th>
+                                <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">{{ __('Change') }}</th>
+                                <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">{{ __('Status') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($municipalityRankings as $ranking)
-                                <tr
-                                    class="border-b border-gray-50 dark:border-gray-800/50 hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
-                                    <td class="px-6 py-5">
-                                        <div class="flex items-center gap-3">
-                                            <div
-                                                class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-                                                <span
-                                                    class="text-lg font-black text-gray-900 dark:text-gray-100">{{ $ranking['rank'] }}</span>
+                                <tr class="border-b border-gray-100 dark:border-gray-700/50 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                    <td class="px-4 py-3">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-900 flex items-center justify-center">
+                                                <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ $ranking['rank'] }}</span>
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="px-6 py-5">
+                                    <td class="px-4 py-3">
                                         <a href="{{ route('public.municipalities.show', $ranking['municipality_id']) }}"
-                                            wire:navigate wire:navigate class="flex flex-col group/muni">
-                                            <span
-                                                class="text-sm font-black text-gray-900 dark:text-gray-100 group-hover/muni:text-indigo-600 transition">{{ $ranking['municipality_name'] }}</span>
-                                            <span
-                                                class="text-[10px] font-bold text-gray-400 uppercase">{{ $ranking['municipality_code'] }}</span>
+                                            wire:navigate class="flex flex-col group/muni">
+                                            <span class="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover/muni:text-indigo-600 transition">{{ $ranking['municipality_name'] }}</span>
+                                            <span class="text-xs text-gray-400">{{ $ranking['municipality_code'] }}</span>
                                         </a>
                                     </td>
-                                    <td class="px-6 py-5 text-center">
-                                        <span
-                                            class="text-2xl font-black text-gray-900 dark:text-gray-100">{{ number_format($ranking['score_current'], 1) }}</span>
+                                    <td class="px-4 py-3 text-center">
+                                        <span class="text-lg font-semibold tabular-nums text-gray-900 dark:text-gray-100">{{ number_format($ranking['score_current'], 1) }}</span>
                                     </td>
-                                    <td class="px-6 py-5 text-center">
-                                        <span
-                                            class="text-lg font-bold text-gray-400">{{ number_format($ranking['score_previous'], 1) }}</span>
+                                    <td class="px-4 py-3 text-center">
+                                        <span class="text-sm text-gray-400">{{ number_format($ranking['score_previous'], 1) }}</span>
                                     </td>
-                                    <td class="px-6 py-5 text-center">
+                                    <td class="px-4 py-3 text-center">
                                         <div class="flex items-center justify-center gap-1">
                                             @if($ranking['change'] > 0)
-                                                <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor"
-                                                    viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                                <svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
                                                 </svg>
-                                                <span
-                                                    class="text-sm font-black text-green-500">+{{ number_format($ranking['change'], 1) }}</span>
+                                                <span class="text-sm font-medium text-green-500">+{{ number_format($ranking['change'], 1) }}</span>
                                             @elseif($ranking['change'] < 0)
-                                                <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor"
-                                                    viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                        d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                                <svg class="w-3.5 h-3.5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                                                 </svg>
-                                                <span
-                                                    class="text-sm font-black text-red-500">{{ number_format($ranking['change'], 1) }}</span>
+                                                <span class="text-sm font-medium text-red-500">{{ number_format($ranking['change'], 1) }}</span>
                                             @else
-                                                <span class="text-sm font-black text-gray-400">—</span>
+                                                <span class="text-sm text-gray-400">&mdash;</span>
                                             @endif
                                         </div>
                                     </td>
-                                    <td class="px-6 py-5 text-center">
-                                        <span
-                                            class="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest text-white shadow-lg"
+                                    <td class="px-4 py-3 text-center">
+                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium text-white"
                                             style="background-color: {{ $ranking['performance_color'] }}">
                                             {{ $ranking['performance_label'] }}
                                         </span>

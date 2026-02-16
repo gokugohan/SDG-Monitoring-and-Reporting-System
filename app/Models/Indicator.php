@@ -24,6 +24,8 @@ class Indicator extends Model
         'unit',
         'category_id',
         'status_id',
+        'status_override',
+        'calculated_status_id',
         'target_value',
         'target_year',
     ];
@@ -31,6 +33,7 @@ class Indicator extends Model
     protected $casts = [
         'target_value' => 'decimal:2',
         'target_year' => 'integer',
+        'status_override' => 'boolean',
     ];
 
     /**
@@ -58,6 +61,14 @@ class Indicator extends Model
     }
 
     /**
+     * Get the auto-calculated status
+     */
+    public function calculatedStatus(): BelongsTo
+    {
+        return $this->belongsTo(IndicatorStatus::class, 'calculated_status_id');
+    }
+
+    /**
      * Get all data points for this indicator
      */
     public function dataPoints(): HasMany
@@ -80,7 +91,7 @@ class Indicator extends Model
      */
     public function getLatestDataPointAttribute(): ?DataPoint
     {
-        return $this->dataPoints()->orderBy('year', 'desc')->first();
+        return $this->dataPoints()->approved()->orderBy('year', 'desc')->first();
     }
 
     /**

@@ -18,7 +18,7 @@ class PublicIndicatorDetail extends Component
     {
         $indicator = Indicator::with([
             'dataPoints' => function ($query) {
-                $query->orderBy('year');
+                $query->approved()->orderBy('year');
             }
         ])->findOrFail($this->indicatorId);
 
@@ -58,7 +58,7 @@ class PublicIndicatorDetail extends Component
             'category',
             'status',
             'dataPoints' => function ($query) {
-                $query->with('organization')->orderBy('year');
+                $query->approved()->with('organization')->orderBy('year');
             },
             'organizations'
         ])->findOrFail($this->indicatorId);

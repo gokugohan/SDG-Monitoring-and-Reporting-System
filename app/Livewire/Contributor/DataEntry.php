@@ -4,6 +4,9 @@ namespace App\Livewire\Contributor;
 
 use App\Models\DataPoint;
 use App\Models\Indicator;
+use App\Models\User;
+use App\Notifications\DataSubmittedNotification;
+use Illuminate\Support\Facades\Notification;
 use Livewire\Component;
 
 class DataEntry extends Component
@@ -54,9 +57,19 @@ class DataEntry extends Component
             'unit' => $this->selectedIndicator->unit,
             'notes' => $this->notes,
             'source_document' => $this->source_document,
+            'approval_status' => 'submitted',
+            'submitted_by' => $user->id,
+            'submitted_at' => now(),
         ]);
 
-        session()->flash('message', 'Data point submitted successfully.');
+        // Notify admins
+        $dataPoint = DataPoint::with(['indicator', 'organization', 'submitter'])->find(DataPoint::max('id'));
+        if ($dataPoint) {
+            $admins = User::where('role', 'admin')->get();
+            Notification::send($admins, new DataSubmittedNotification($dataPoint));
+        }
+
+        session()->flash('message', 'Data point submitted for review.');
 
         // Reset form
         $this->reset(['year', 'value', 'notes', 'source_document', 'municipality_id']);

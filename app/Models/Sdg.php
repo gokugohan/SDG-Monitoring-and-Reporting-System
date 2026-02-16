@@ -103,7 +103,7 @@ class Sdg extends Model
     {
         $indicators = $this->indicators()->with([
             'dataPoints' => function ($q) use ($year) {
-                $q->where('year', $year);
+                $q->approved()->where('year', $year);
             }
         ])->get();
 
@@ -189,7 +189,7 @@ class Sdg extends Model
     {
         $indicators = $this->indicators()->with([
             'dataPoints' => function ($q) use ($municipalityId, $year) {
-                $q->where('municipality_id', $municipalityId)->where('year', $year);
+                $q->approved()->where('municipality_id', $municipalityId)->where('year', $year);
             }
         ])->get();
 

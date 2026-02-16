@@ -27,8 +27,15 @@ use App\Livewire\Admin\OrganizationList;
 use App\Livewire\Admin\OrganizationForm;
 use App\Livewire\Admin\UserManagement;
 use App\Livewire\Admin\UserForm;
+use App\Livewire\Admin\DataApprovalQueue;
+use App\Livewire\Admin\DataImport;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ImportTemplateController;
+use App\Http\Controllers\ApiDocumentationController;
+use App\Livewire\Shared\NotificationsList;
 use App\Livewire\Contributor\ContributorDashboard;
 use App\Livewire\Contributor\DataEntry;
+use App\Livewire\Contributor\SubmissionStatus;
 
 // Public Routes (No Authentication Required)
 Route::get('/', PublicSdgOverview::class)->name('home');
@@ -37,6 +44,9 @@ Route::get('/indicators/{indicatorId}', PublicIndicatorDetail::class)->name('pub
 Route::get('/municipalities/{municipalityId}', MunicipalityDetail::class)->name('public.municipalities.show');
 Route::get('/search', SearchIndicators::class)->name('public.search');
 Route::get('/map/{indicator?}', IndicatorMap::class)->name('public.map');
+
+// API Documentation
+Route::get('/api/docs', ApiDocumentationController::class)->name('api.docs');
 
 // Language Switcher
 Route::get('/locale/{lang}', function ($lang) {
@@ -61,6 +71,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
             return redirect()->route('home');
         }
     })->name('dashboard');
+
+    // Notifications
+    Route::get('/notifications', NotificationsList::class)->name('notifications');
 
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -116,12 +129,31 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/users', UserManagement::class)->name('users.index');
     Route::get('/users/create', UserForm::class)->name('users.create');
     Route::get('/users/{userId}/edit', UserForm::class)->name('users.edit');
+
+    // Data Approval
+    Route::get('/data-approval', DataApprovalQueue::class)->name('data-approval');
+
+    // Data Import
+    Route::get('/import-data', DataImport::class)->name('import-data');
+    Route::get('/import-data/template', [ImportTemplateController::class, 'emptyTemplate'])->name('import-template');
+    Route::get('/import-data/export', [ImportTemplateController::class, 'withRecords'])->name('import-export');
+
+    // Reports
+    Route::prefix('reports')->name('reports.')->group(function () {
+        Route::get('/sdg-summary/pdf', [ReportController::class, 'sdgSummaryPdf'])->name('sdg-summary.pdf');
+        Route::get('/sdg-summary/excel', [ReportController::class, 'sdgSummaryExcel'])->name('sdg-summary.excel');
+        Route::get('/indicator/{id}/pdf', [ReportController::class, 'indicatorDetailPdf'])->name('indicator.pdf');
+        Route::get('/indicator/{id}/excel', [ReportController::class, 'indicatorDetailExcel'])->name('indicator.excel');
+        Route::get('/municipalities/pdf', [ReportController::class, 'municipalityComparisonPdf'])->name('municipalities.pdf');
+        Route::get('/municipalities/excel', [ReportController::class, 'municipalityComparisonExcel'])->name('municipalities.excel');
+    });
 });
 
 // Contributor Routes
 Route::middleware(['auth', 'verified', 'role:contributor'])->prefix('contributor')->name('contributor.')->group(function () {
     Route::get('/dashboard', ContributorDashboard::class)->name('dashboard');
     Route::get('/data-entry', DataEntry::class)->name('data-entry');
+    Route::get('/submissions', SubmissionStatus::class)->name('submissions');
 });
 
 require __DIR__ . '/auth.php';

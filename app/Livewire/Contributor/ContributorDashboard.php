@@ -4,6 +4,7 @@ namespace App\Livewire\Contributor;
 
 use App\Models\Indicator;
 use App\Models\DataPoint;
+use App\Services\DashboardChartService;
 use Livewire\Component;
 
 class ContributorDashboard extends Component
@@ -45,11 +46,18 @@ class ContributorDashboard extends Component
             'recent_submissions' => $recentSubmissions->count(),
         ];
 
+        // Chart data
+        $chartService = new DashboardChartService();
+        $chartData = $user->organization_id
+            ? $chartService->getContributorChartData($user->organization_id)
+            : ['submissionActivity' => ['labels' => [], 'data' => []], 'indicatorPerformance' => ['labels' => [], 'data' => []]];
+
         return view('livewire.contributor.contributor-dashboard', [
             'stats' => $stats,
             'assignedIndicators' => $assignedIndicators,
             'indicatorsMissingData' => $indicatorsMissingData,
             'recentSubmissions' => $recentSubmissions,
+            'chartData' => $chartData,
         ])->layout('layouts.dashboard');
     }
 }

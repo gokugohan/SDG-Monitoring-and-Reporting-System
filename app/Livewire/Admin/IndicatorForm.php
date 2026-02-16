@@ -21,6 +21,8 @@ class IndicatorForm extends Component
     public $status_id;
     public $target_value;
     public $target_year;
+    public $status_override = false;
+    public $calculated_status_name = '';
     public $selectedOrganizations = [];
 
     public $isEdit = false;
@@ -62,6 +64,8 @@ class IndicatorForm extends Component
         $this->status_id = $indicator->status_id;
         $this->target_value = $indicator->target_value;
         $this->target_year = $indicator->target_year;
+        $this->status_override = (bool) $indicator->status_override;
+        $this->calculated_status_name = $indicator->calculatedStatus?->name ?? 'Not calculated';
         $this->selectedOrganizations = $indicator->organizations->pluck('id')->toArray();
     }
 
@@ -76,7 +80,8 @@ class IndicatorForm extends Component
             'description' => $this->description,
             'unit' => $this->unit,
             'category_id' => $this->category_id,
-            'status_id' => $this->status_id,
+            'status_id' => $this->status_override ? $this->status_id : null,
+            'status_override' => $this->status_override,
             'target_value' => $this->target_value,
             'target_year' => $this->target_year,
         ];

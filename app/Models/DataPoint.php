@@ -23,6 +23,12 @@ class DataPoint extends Model
         'unit',
         'notes',
         'source_document',
+        'approval_status',
+        'submitted_by',
+        'submitted_at',
+        'reviewed_by',
+        'reviewed_at',
+        'rejection_reason',
     ];
 
     protected $appends = [
@@ -34,6 +40,8 @@ class DataPoint extends Model
     protected $casts = [
         'year' => 'integer',
         'value' => 'decimal:2',
+        'submitted_at' => 'datetime',
+        'reviewed_at' => 'datetime',
     ];
 
     /**
@@ -61,6 +69,22 @@ class DataPoint extends Model
     }
 
     /**
+     * Get the user who submitted this data point
+     */
+    public function submitter(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'submitted_by');
+    }
+
+    /**
+     * Get the user who reviewed this data point
+     */
+    public function reviewer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    /**
      * Scope to filter by year range
      */
     public function scopeByYearRange(Builder $query, int $startYear, int $endYear): Builder
@@ -82,6 +106,22 @@ class DataPoint extends Model
     public function scopeLatest(Builder $query): Builder
     {
         return $query->orderBy('year', 'desc');
+    }
+
+    /**
+     * Scope to only approved data points
+     */
+    public function scopeApproved(Builder $query): Builder
+    {
+        return $query->where('approval_status', 'approved');
+    }
+
+    /**
+     * Scope to pending approval data points
+     */
+    public function scopePendingApproval(Builder $query): Builder
+    {
+        return $query->where('approval_status', 'submitted');
     }
 
     /**

@@ -20,8 +20,7 @@
     @stack('styles')
 </head>
 
-<body
-    class="font-sans antialiased bg-[#fdfdfd] dark:bg-gray-950 text-gray-900 dark:text-gray-100 selection:bg-indigo-100">
+<body class="font-sans antialiased bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
     <div class="flex min-h-screen">
         <!-- Dashboard Sidebar -->
         @if(Auth::user()->isAdmin())
@@ -31,38 +30,35 @@
         @endif
 
         <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
-            <!-- Dashboard Top Bar -->
-            <header
-                class="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-100/80 dark:border-gray-800/50 h-16 flex items-center justify-between px-10 z-30 shadow-sm shadow-gray-200/20">
-                <div class="flex items-center gap-5">
-                    <h2 class="text-[10px] font-black uppercase tracking-[0.25em] text-gray-400">
+            <!-- Top Bar -->
+            <header class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 h-14 flex items-center justify-between px-6 z-30">
+                <div class="flex items-center gap-4">
+                    <span class="text-sm font-medium text-gray-500 dark:text-gray-400">
                         {{ Auth::user()->role === 'admin' ? 'Administration' : 'Data Contribution' }}
-                    </h2>
-                    <div class="h-4 w-[1px] bg-gray-200 dark:bg-gray-700"></div>
+                    </span>
+                    <div class="h-4 w-px bg-gray-200 dark:bg-gray-700"></div>
                     <a href="{{ route('home') }}"
-                        class="text-[11px] font-black uppercase tracking-widest text-indigo-600 hover:text-indigo-700 transition-colors flex items-center gap-2">
+                        class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors flex items-center gap-1.5">
                         Public Portal
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                         </svg>
                     </a>
                 </div>
 
-                <div class="flex items-center gap-8">
+                <div class="flex items-center gap-6">
+                    <livewire:shared.notification-bell />
                     <div class="flex flex-col text-right">
-                        <span
-                            class="text-xs font-black text-gray-900 dark:text-gray-100 tracking-tight">{{ Auth::user()->name }}</span>
-                        <span
-                            class="text-[9px] font-bold text-indigo-500/80 uppercase tracking-widest">{{ Auth::user()->organization->name ?? 'System Staff' }}</span>
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ Auth::user()->name }}</span>
+                        <span class="text-xs text-gray-500 dark:text-gray-400">{{ Auth::user()->organization->name ?? 'System Staff' }}</span>
                     </div>
 
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit"
-                            class="p-2.5 bg-gray-50/50 dark:bg-gray-800/50 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-all border border-gray-100/50 dark:border-gray-700/30">
+                            class="p-2 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                             </svg>
                         </button>
@@ -71,7 +67,7 @@
             </header>
 
             <!-- Main Content Area -->
-            <main class="flex-1 overflow-y-auto p-8 no-scrollbar">
+            <main class="flex-1 overflow-y-auto">
                 {{ $slot }}
             </main>
         </div>

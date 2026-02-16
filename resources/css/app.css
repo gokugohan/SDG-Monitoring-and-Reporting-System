@@ -111,13 +111,13 @@
         border-color: var(--sdg-achieved);
     }
 
-    /* Glass Effects */
+    /* Card Styles */
     .glass-panel {
-        @apply bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl border border-white/20 dark:border-gray-800/50 shadow-glass;
+        @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm rounded-xl;
     }
 
     .glass-card {
-        @apply bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-premium hover:shadow-xl transition-all duration-500 rounded-3xl;
+        @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm rounded-xl;
     }
 
     .no-scrollbar::-webkit-scrollbar {

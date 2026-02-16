@@ -27,11 +27,19 @@
                 {{ $indicator->description ?? __('Monitoring sustainable development progress through rigorous data collection and analysis.') }}
             </p>
         </div>
-        <div class="flex gap-4">
+        <div class="flex gap-3">
             <button wire:click="exportData"
-                class="px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-3xl font-black text-[10px] uppercase tracking-widest hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:text-white transition shadow-2xl">
-                {{ __('Export Analysis') }}
+                class="px-6 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-3xl font-black text-[10px] uppercase tracking-widest hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:text-white transition shadow-2xl">
+                {{ __('Export CSV') }}
             </button>
+            <a href="{{ route('admin.reports.indicator.pdf', $indicator->id) }}"
+                class="px-6 py-4 bg-red-600 text-white rounded-3xl font-black text-[10px] uppercase tracking-widest hover:bg-red-700 transition shadow-2xl inline-flex items-center">
+                {{ __('PDF Report') }}
+            </a>
+            <a href="{{ route('admin.reports.indicator.excel', $indicator->id) }}"
+                class="px-6 py-4 bg-emerald-600 text-white rounded-3xl font-black text-[10px] uppercase tracking-widest hover:bg-emerald-700 transition shadow-2xl inline-flex items-center">
+                {{ __('Excel Report') }}
+            </a>
         </div>
     </div>
 

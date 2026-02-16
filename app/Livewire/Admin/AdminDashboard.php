@@ -7,6 +7,7 @@ use App\Models\Indicator;
 use App\Models\DataPoint;
 use App\Models\Organization;
 use App\Models\User;
+use App\Services\DashboardChartService;
 use Livewire\Component;
 
 class AdminDashboard extends Component
@@ -19,6 +20,7 @@ class AdminDashboard extends Component
             'total_data_points' => DataPoint::count(),
             'total_organizations' => Organization::count(),
             'total_users' => User::count(),
+            'pending_approvals' => DataPoint::where('approval_status', 'submitted')->count(),
         ];
 
         // Indicators missing recent data (no data in last 2 years)
@@ -44,11 +46,16 @@ class AdminDashboard extends Component
                 return $group->count();
             });
 
+        // Chart data
+        $chartService = new DashboardChartService();
+        $chartData = $chartService->getAdminChartData();
+
         return view('livewire.admin.admin-dashboard', [
             'stats' => $stats,
             'indicatorsMissingData' => $indicatorsMissingData,
             'recentDataPoints' => $recentDataPoints,
             'statusDistribution' => $statusDistribution,
+            'chartData' => $chartData,
         ])->layout('layouts.dashboard');
     }
 }

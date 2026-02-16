@@ -1,16 +1,14 @@
 <div>
-    <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-            <h2 class="text-3xl font-black text-gray-900 dark:text-gray-100 uppercase tracking-tighter">{{ __('SDG Index') }} <span
-                    class="text-indigo-600">{{ __('Goal Performance') }}</span></h2>
-            <p class="text-sm font-bold text-gray-400 uppercase tracking-widest mt-1">{{ __('Status of Sustainable Development Goals in Timor-Leste') }}</p>
+            <h2 class="text-xl font-semibold text-gray-950 dark:text-white">{{ __('SDG Index') }} {{ __('Goal Performance') }}</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ __('Status of Sustainable Development Goals in Timor-Leste') }}</p>
         </div>
 
         {{-- View Mode Toggle --}}
-        <div
-            class="flex items-center gap-2 bg-white dark:bg-gray-900 rounded-full p-1.5 border border-gray-100 dark:border-gray-800 shadow-lg">
+        <div class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-1 flex gap-1">
             <button wire:click="setViewMode('card')"
-                class="px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all duration-300 {{ $viewMode === 'card' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100' }}">
+                class="{{ $viewMode === 'card' ? 'bg-indigo-600 text-white rounded-md px-3 py-1.5 text-xs font-medium' : 'text-gray-600 dark:text-gray-400 rounded-md px-3 py-1.5 text-xs font-medium hover:bg-gray-50' }}">
                 <div class="flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -20,7 +18,7 @@
                 </div>
             </button>
             <button wire:click="setViewMode('table')"
-                class="px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all duration-300 {{ $viewMode === 'table' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100' }}">
+                class="{{ $viewMode === 'table' ? 'bg-indigo-600 text-white rounded-md px-3 py-1.5 text-xs font-medium' : 'text-gray-600 dark:text-gray-400 rounded-md px-3 py-1.5 text-xs font-medium hover:bg-gray-50' }}">
                 <div class="flex items-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -34,108 +32,85 @@
 
     @if($viewMode === 'table')
         {{-- Table View --}}
-        <div class="glass-card overflow-hidden">
-            <div class="overflow-x-auto no-scrollbar">
+        <div class="rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 overflow-hidden">
+            <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr
-                            class="border-b border-gray-100 dark:border-gray-800 bg-gray-50/30 dark:bg-gray-800/20 backdrop-blur-sm">
-                            <th
-                                class="px-8 py-6 text-[9px] font-black uppercase text-gray-400 tracking-[0.2em] leading-none">
+                        <tr class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                                 {{ __('Rank') }}</th>
-                            <th
-                                class="px-6 py-6 text-[9px] font-black uppercase text-gray-400 tracking-[0.2em] leading-none">
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                                 {{ __('Sustainable Development Goal') }}</th>
-                            <th
-                                class="px-6 py-6 text-[9px] font-black uppercase text-gray-400 tracking-[0.2em] text-center leading-none">
+                            <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">
                                 {{ __('Indicators') }}</th>
-                            <th
-                                class="px-6 py-6 text-[9px] font-black uppercase text-gray-400 tracking-[0.2em] leading-none">
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                                 {{ __('Composite Score') }}</th>
-                            <th
-                                class="px-6 py-6 text-[9px] font-black uppercase text-gray-400 tracking-[0.2em] leading-none">
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
                                 {{ __('Classification') }}</th>
-                            <th
-                                class="px-8 py-6 text-[9px] font-black uppercase text-gray-400 tracking-[0.2em] text-right leading-none">
-                                {{ __('Analysis') }}</th>
+                            <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">
+                                {{ __('Action') }}</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-50 dark:divide-gray-800/50">
+                    <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
                         @foreach ($sdgs as $index => $sdg)
-                            <tr class="group hover:bg-indigo-50/30 dark:hover:bg-indigo-950/10 transition-all duration-500 animate-in fade-in slide-in-from-bottom-2 duration-700"
-                                style="animation-delay: {{ $loop->index * 50 }}ms; animation-fill-mode: both;">
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
                                 <!-- Goal Number & Icon -->
-                                <td class="px-8 py-7">
-                                    <div class="flex items-center gap-6">
-                                        <span
-                                            class="text-xl font-black text-gray-200 dark:text-gray-800 tabular-nums">#{{ $loop->iteration }}</span>
-                                        <div class="relative group/icon">
-                                            <div
-                                                class="absolute -inset-2 bg-indigo-500/10 rounded-2xl scale-0 group-hover/icon:scale-100 transition-transform duration-500 backdrop-blur-sm">
-                                            </div>
-                                            <img src="{{ asset('assets/images/sdgs/sdg-' . $sdg->number . '.png') }}"
-                                                alt="{{ $sdg->title }}"
-                                                class="relative w-14 h-14 rounded-2xl shadow-xl shadow-gray-200/50 dark:shadow-none transform transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3">
-                                        </div>
+                                <td class="px-4 py-4">
+                                    <div class="flex items-center gap-4">
+                                        <span class="text-sm font-medium text-gray-400 tabular-nums">#{{ $loop->iteration }}</span>
+                                        <img src="{{ asset('assets/images/sdgs/sdg-' . $sdg->number . '.png') }}"
+                                            alt="{{ $sdg->title }}"
+                                            class="w-10 h-10 rounded-lg shadow-sm">
                                     </div>
                                 </td>
 
                                 <!-- Title & Desc -->
-                                <td class="px-6 py-7">
+                                <td class="px-4 py-4">
                                     <div class="max-w-xs">
-                                        <h4
-                                            class="text-sm font-black text-gray-900 dark:text-gray-100 group-hover:text-indigo-600 transition-colors tracking-tight">
+                                        <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-100 group-hover:text-indigo-600 transition-colors">
                                             {{ $sdg->title }}
                                         </h4>
-                                        <p
-                                            class="text-[11px] text-gray-400 line-clamp-1 mt-1 font-bold uppercase tracking-wide opacity-80 leading-relaxed">
+                                        <p class="text-xs text-gray-500 line-clamp-1 mt-0.5">
                                             {{ $sdg->description }}
                                         </p>
                                     </div>
                                 </td>
 
                                 <!-- Indicators Count -->
-                                <td class="px-6 py-7 text-center">
-                                    <span
-                                        class="px-4 py-1.5 bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700 rounded-xl text-[10px] font-black text-gray-600 dark:text-gray-400 shadow-sm transition-all group-hover:bg-white dark:group-hover:bg-gray-800">{{ $sdg->indicators_count }}</span>
+                                <td class="px-4 py-4 text-center">
+                                    <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-gray-200 dark:ring-gray-700 text-gray-600 dark:text-gray-400">{{ $sdg->indicators_count }}</span>
                                 </td>
 
                                 <!-- Score & Bar -->
-                                <td class="px-6 py-7">
-                                    <div class="flex flex-col gap-3 min-w-[220px]">
+                                <td class="px-4 py-4">
+                                    <div class="flex flex-col gap-2 min-w-[180px]">
                                         <div class="flex justify-between items-end">
                                             <div class="flex items-baseline gap-1">
-                                                <span
-                                                    class="text-3xl font-black leading-none tracking-tighter {{ $sdg->performance_color_class === 'bg-sdg-major' ? 'text-red-500' : ($sdg->performance_color_class === 'bg-sdg-significant' ? 'text-orange-500' : ($sdg->performance_color_class === 'bg-sdg-challenges' ? 'text-amber-500' : 'text-emerald-600')) }}">
+                                                <span class="text-2xl font-semibold tabular-nums {{ $sdg->performance_color_class === 'bg-sdg-major' ? 'text-red-500' : ($sdg->performance_color_class === 'bg-sdg-significant' ? 'text-orange-500' : ($sdg->performance_color_class === 'bg-sdg-challenges' ? 'text-amber-500' : 'text-emerald-600')) }}">
                                                     {{ round($sdg->composite_score) }}
                                                 </span>
-                                                <span class="text-[10px] font-black text-gray-400 opacity-50">/100</span>
+                                                <span class="text-xs text-gray-400">/100</span>
                                             </div>
-                                            <span class="text-[8px] font-black uppercase text-gray-400 tracking-widest">{{ __('Progress to 2030') }}</span>
+                                            <span class="text-xs text-gray-400">{{ __('Progress') }}</span>
                                         </div>
-                                        <div
-                                            class="w-full bg-gray-100 dark:bg-gray-800/80 rounded-full h-2.5 overflow-hidden p-[2px] border border-gray-50 dark:border-gray-700/50">
-                                            <div class="h-full rounded-full transition-all duration-[1500ms] cubic-bezier(0.34, 1.56, 0.64, 1) opacity-90 shadow-[0_0_12px_rgba(0,0,0,0.1)] {{ $sdg->performance_color_class }}"
+                                        <div class="h-2 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
+                                            <div class="h-full rounded-full {{ $sdg->performance_color_class }}"
                                                 style="width: {{ $sdg->composite_score }}%"></div>
                                         </div>
                                     </div>
                                 </td>
 
                                 <!-- Classification Label -->
-                                <td class="px-6 py-7">
-                                    <div class="flex">
-                                        <span
-                                            class="px-4 py-1.5 rounded-xl text-[9px] font-black uppercase tracking-[0.15em] text-white shadow-xl shadow-gray-200/20 ring-1 ring-white/20 {{ $sdg->performance_color_class }}">
-                                            {{ $sdg->performance_label }}
-                                        </span>
-                                    </div>
+                                <td class="px-4 py-4">
+                                    <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium text-white {{ $sdg->performance_color_class }}">
+                                        {{ $sdg->performance_label }}
+                                    </span>
                                 </td>
 
                                 <!-- Action -->
-                                <td class="px-8 py-7 text-right">
+                                <td class="px-4 py-4 text-right">
                                     <a href="{{ route('public.sdgs.detail', $sdg->id) }}" wire:navigate
-                                        class="inline-flex items-center gap-2.5 px-6 py-2.5 bg-gray-950 dark:bg-white text-white dark:text-gray-900 rounded-2xl text-[10px] font-black uppercase tracking-[0.15em] hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:text-white transition-all duration-300 shadow-xl shadow-gray-300/30 dark:shadow-none hover:-translate-y-1">
-                                        <!-- {{ __('Deep Dive') }} -->
+                                        class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition inline-flex items-center gap-1.5">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                                 d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -150,51 +125,44 @@
         </div>
     @else
         {{-- Card View --}}
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-6 mb-12">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-5 mb-10">
             @foreach ($sdgs as $sdg)
                 <a href="{{ route('public.sdgs.detail', $sdg->id) }}" wire:navigate
-                    class="group block bg-white dark:bg-gray-900 rounded-[2rem] border border-gray-100 dark:border-gray-800 shadow-lg shadow-gray-100/50 dark:shadow-none hover:shadow-2xl hover:shadow-indigo-500/20 transition-all duration-500 overflow-hidden hover:-translate-y-2 animate-in fade-in slide-in-from-bottom-4 duration-700"
-                    style="animation-delay: {{ $loop->index * 50 }}ms; animation-fill-mode: both;">
+                    class="group block rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 hover:shadow-md transition-shadow overflow-hidden">
 
                     {{-- SDG Icon --}}
-                    <div
-                        class="relative h-48 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <div class="relative h-40 overflow-hidden bg-gray-50 dark:bg-gray-900">
                         <img src="{{ asset('assets/images/sdgs/sdg-' . $sdg->number . '.png') }}" alt="{{ $sdg->title }}"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                        <div
-                            class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm flex items-center justify-center shadow-xl">
-                            <span class="text-xl font-black text-gray-900 dark:text-gray-100">{{ $sdg->number }}</span>
+                            class="w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-white/90 dark:bg-gray-900/90 flex items-center justify-center shadow-sm">
+                            <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ $sdg->number }}</span>
                         </div>
                     </div>
 
                     {{-- Card Content --}}
-                    <div class="p-6">
-                        <h3
-                            class="text-lg font-black text-gray-900 dark:text-gray-100 mb-3 line-clamp-2 group-hover:text-indigo-600 transition-colors">
+                    <div class="p-4">
+                        <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3 line-clamp-2 group-hover:text-indigo-600 transition-colors">
                             {{ $sdg->title }}
                         </h3>
 
                         {{-- Stats Grid --}}
-                        <div class="grid grid-cols-2 gap-3 mb-4">
-                            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
-                                <div class="text-2xl font-black text-indigo-600">{{ round($sdg->composite_score) }}</div>
-                                <div class="text-[9px] font-black uppercase text-gray-400 tracking-widest">{{ __('Score') }}</div>
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-2.5">
+                                <div class="text-2xl font-semibold tabular-nums text-indigo-600">{{ round($sdg->composite_score) }}</div>
+                                <div class="text-xs font-medium text-gray-500">{{ __('Score') }}</div>
                             </div>
-                            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
-                                <div class="text-2xl font-black text-gray-900 dark:text-gray-100">{{ $sdg->indicators_count }}
-                                </div>
-                                <div class="text-[9px] font-black uppercase text-gray-400 tracking-widest">{{ __('Indicators') }}</div>
+                            <div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-2.5">
+                                <div class="text-2xl font-semibold tabular-nums text-gray-900 dark:text-gray-100">{{ $sdg->indicators_count }}</div>
+                                <div class="text-xs font-medium text-gray-500">{{ __('Indicators') }}</div>
                             </div>
                         </div>
 
                         {{-- Performance Badge --}}
                         <div class="flex items-center justify-between">
-                            <span
-                                class="px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest text-white shadow-lg {{ $sdg->performance_color_class }}">
+                            <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium text-white {{ $sdg->performance_color_class }}">
                                 {{ $sdg->performance_label }}
                             </span>
-                            <svg class="w-5 h-5 text-gray-400 group-hover:text-indigo-600 group-hover:translate-x-1 transition-all"
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-indigo-600 transition-colors"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
@@ -206,32 +174,26 @@
     @endif
 
     <!-- Methodology Note -->
-    <div
-        class="mt-12 p-10 glass-card bg-indigo-50/20 dark:bg-indigo-900/10 border-indigo-100/50 dark:border-indigo-900/30 flex flex-col md:flex-row items-center gap-8 animate-in fade-in slide-in-from-bottom-5 duration-1000 delay-500 fill-mode-both">
-        <div
-            class="w-20 h-20 rounded-3xl bg-white dark:bg-gray-900 flex items-center justify-center shrink-0 shadow-xl shadow-indigo-500/10 border border-indigo-50 dark:border-indigo-900/50">
-            <svg class="w-10 h-10 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="mt-10 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm bg-white dark:bg-gray-800 flex flex-col md:flex-row items-center gap-6">
+        <div class="w-14 h-14 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                     d="M13 16h-11v-4h11v4zm0-6h-11v-4h11v4zm6 10h-11v-4h11v4zm0-6h-11v-4h11v4z" />
             </svg>
         </div>
         <div class="flex-1 text-center md:text-left">
-            <h5 class="text-xs font-black text-indigo-900 dark:text-indigo-100 uppercase tracking-[0.2em]">{{ __('Scoring & Methodology') }}</h5>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 font-medium leading-relaxed max-w-2xl">
+            <h5 class="text-sm font-semibold text-gray-900 dark:text-gray-100">{{ __('Scoring & Methodology') }}</h5>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed max-w-2xl">
                 {{ __('The SDG Index Score is a weighted composite calculated from verified national and municipal indicators. Our classification follows the Global SDSN standard, categorizing performance tiers from') }} <span
-                    class="text-red-500 font-bold">{{ __('Major Challenges') }}</span> {{ __('to') }} <span
-                    class="text-emerald-600 font-bold">{{ __('SDG Achieved') }}</span>.
+                    class="text-red-500 font-medium">{{ __('Major Challenges') }}</span> {{ __('to') }} <span
+                    class="text-emerald-600 font-medium">{{ __('SDG Achieved') }}</span>.
             </p>
         </div>
-        <div
-            class="flex gap-1.5 p-3 bg-white/50 dark:bg-gray-800/50 rounded-2xl border border-white/50 dark:border-gray-700/50 shadow-inner-light">
+        <div class="flex gap-2 p-2 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-100 dark:border-gray-700">
             @foreach(['major', 'significant', 'challenges', 'achieved'] as $cat)
                 <div class="relative group">
-                    <div
-                        class="w-4 h-4 rounded-full bg-sdg-{{ $cat }} shadow-lg transition-transform hover:scale-125 cursor-help">
-                    </div>
-                    <div
-                        class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-1 bg-gray-900 text-white text-[9px] font-black uppercase tracking-widest rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    <div class="w-4 h-4 rounded-full bg-sdg-{{ $cat }} cursor-help"></div>
+                    <div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-900 text-white text-xs font-medium rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                         {{ __($cat) }}
                     </div>
                 </div>

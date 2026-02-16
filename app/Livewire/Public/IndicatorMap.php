@@ -10,6 +10,8 @@ class IndicatorMap extends Component
 {
     public $indicatorId;
     public $year;
+    public $secondIndicatorId = null;
+    public $comparisonMode = false;
 
     public function mount($indicator = null)
     {
@@ -17,19 +19,27 @@ class IndicatorMap extends Component
         $this->year = Indicator::find($this->indicatorId)?->latestYear ?? date('Y');
     }
 
-    public function render()
+    public function toggleComparison()
+    {
+        $this->comparisonMode = !$this->comparisonMode;
+        if ($this->comparisonMode && !$this->secondIndicatorId) {
+            $this->secondIndicatorId = Indicator::where('id', '!=', $this->indicatorId)->first()?->id;
+        }
+    }
+
+    public function getMapDataForIndicator($indicatorId, $year)
     {
         $indicator = Indicator::with([
-            'sdg',
-            'dataPoints' => function ($q) {
-                $q->where('year', $this->year)->with(['municipality', 'indicator']);
+            'dataPoints' => function ($q) use ($year) {
+                $q->approved()->where('year', $year)->with(['municipality', 'indicator']);
             }
-        ])->findOrFail($this->indicatorId);
+        ])->find($indicatorId);
+
+        if (!$indicator) return collect();
 
         $municipalities = Municipality::select("id", "name", "code")->get();
 
-        // Map values to municipalities
-        $mapData = $municipalities->map(function ($m) use ($indicator) {
+        return $municipalities->map(function ($m) use ($indicator) {
             $dp = $indicator->dataPoints->where('municipality_id', $m->id)->first();
             return [
                 'id' => $m->id,
@@ -40,14 +50,35 @@ class IndicatorMap extends Component
                 'color' => $dp?->performance_color ?? '#E5E7EB',
             ];
         });
+    }
+
+    public function render()
+    {
+        $indicator = Indicator::with(['sdg'])->findOrFail($this->indicatorId);
+
+        $mapData = $this->getMapDataForIndicator($this->indicatorId, $this->year);
 
         $this->dispatch('map-updated', mapData: $mapData);
+
+        // Get all available years across all data points for the slider
+        $allYears = $indicator->dataPoints()->approved()->distinct()->pluck('year')->sort()->values();
+
+        $comparisonMapData = null;
+        $secondIndicator = null;
+        if ($this->comparisonMode && $this->secondIndicatorId) {
+            $secondIndicator = Indicator::with('sdg')->find($this->secondIndicatorId);
+            $comparisonMapData = $this->getMapDataForIndicator($this->secondIndicatorId, $this->year);
+            $this->dispatch('comparison-map-updated', mapData: $comparisonMapData);
+        }
 
         return view('livewire.public.indicator-map', [
             'indicator' => $indicator,
             'mapData' => $mapData,
             'indicators' => Indicator::all(),
-            'availableYears' => $indicator->dataPoints()->distinct()->pluck('year')->sortDesc(),
+            'availableYears' => $allYears->sortDesc(),
+            'allYearsSorted' => $allYears,
+            'comparisonMapData' => $comparisonMapData,
+            'secondIndicator' => $secondIndicator,
         ])->layout('layouts.app');
     }
 }
