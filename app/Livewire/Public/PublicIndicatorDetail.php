@@ -9,9 +9,9 @@ class PublicIndicatorDetail extends Component
 {
     public $indicatorId;
 
-    public function mount($indicatorId)
+    public function mount(Indicator $indicator)
     {
-        $this->indicatorId = $indicatorId;
+        $this->indicatorId = $indicator->id;
     }
 
     public function exportData()

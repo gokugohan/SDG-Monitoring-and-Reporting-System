@@ -71,7 +71,7 @@ class SdgForm extends Component
             session()->flash('message', 'SDG created successfully.');
         }
 
-        return redirect()->route('admin.sdgs.index');
+        return redirect()->route('console.sdgs.index');
     }
 
     public function render()

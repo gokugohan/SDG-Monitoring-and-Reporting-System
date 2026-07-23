@@ -3,20 +3,30 @@
 namespace App\Livewire\Admin;
 
 use App\Models\IndicatorDataSource;
+use App\Models\Organization;
+use App\Livewire\Concerns\HasSortableColumns;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class IndicatorDataSourceList extends Component
 {
-    use WithPagination;
+    use WithPagination, HasSortableColumns;
 
     public $search = '';
+    public $filterOrganization = '';
     public $showDeleteModal = false;
     public $sourceToDelete = null;
+    public $sortField = 'created_at';
+    public $sortDirection = 'desc';
 
-    protected $queryString = ['search'];
+    protected $queryString = ['search', 'filterOrganization'];
 
     public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingFilterOrganization()
     {
         $this->resetPage();
     }
@@ -43,18 +53,25 @@ class IndicatorDataSourceList extends Component
     {
         $sources = IndicatorDataSource::query()
             ->with(['indicator', 'organization'])
-            ->whereHas('indicator', function ($query) {
-                $query->where('title', 'like', '%' . $this->search . '%')
-                    ->orWhere('code', 'like', '%' . $this->search . '%');
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->whereHas('indicator', function ($q2) {
+                        $q2->where('title', 'like', "%{$this->search}%")
+                            ->orWhere('code', 'like', "%{$this->search}%");
+                    })->orWhereHas('organization', function ($q2) {
+                        $q2->where('name', 'like', "%{$this->search}%");
+                    });
+                });
             })
-            ->orWhereHas('organization', function ($query) {
-                $query->where('name', 'like', '%' . $this->search . '%');
+            ->when($this->filterOrganization, function ($query) {
+                $query->where('organization_id', $this->filterOrganization);
             })
-            ->orderBy('created_at', 'desc')
+            ->orderBy(in_array($this->sortField, ['created_at', 'preferred_source']) ? $this->sortField : 'created_at', $this->sortDirection)
             ->paginate(10);
 
         return view('livewire.admin.indicator-data-source-list', [
             'sources' => $sources,
+            'organizations' => Organization::orderBy('name')->get(),
         ])->layout('layouts.dashboard');
     }
 }

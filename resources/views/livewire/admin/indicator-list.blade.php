@@ -1,6 +1,6 @@
 <div>
-    <div class="py-8 px-6 lg:px-10">
-        <div class="max-w-7xl mx-auto">
+    <div>
+        <div>
             <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-6">
                 <div>
                     <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
@@ -10,8 +10,8 @@
                         Manage indicators and their configurations
                     </p>
                 </div>
-                <a href="{{ route('admin.indicators.create') }}" wire:navigate
-                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+                <a href="{{ route('console.indicators.create') }}" wire:navigate
+                    class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
@@ -26,7 +26,7 @@
                         <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">Search</label>
                         <div class="relative">
                             <input type="text" wire:model.live="search" placeholder="Code or title..."
-                                class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 pl-9">
+                                class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 pl-9">
                             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -37,7 +37,7 @@
                     <div>
                         <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">SDG</label>
                         <select wire:model.live="filterSdg"
-                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
                             <option value="">All SDGs</option>
                             @foreach($sdgs as $sdg)
                                 <option value="{{ $sdg->id }}">SDG {{ $sdg->number }}: {{ $sdg->title }}</option>
@@ -47,7 +47,7 @@
                     <div>
                         <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">Category</label>
                         <select wire:model.live="filterCategory"
-                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
                             <option value="">All Categories</option>
                             @foreach($categories as $cat)
                                 <option value="{{ $cat->id }}">{{ $cat->name }}</option>
@@ -57,7 +57,7 @@
                     <div>
                         <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">Status</label>
                         <select wire:model.live="filterStatus"
-                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
                             <option value="">All Statuses</option>
                             @foreach($statuses as $stat)
                                 <option value="{{ $stat->id }}">{{ $stat->name }}</option>
@@ -73,9 +73,9 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-gray-200 dark:border-gray-700">
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Code</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Title</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">SDG</th>
+                                <x-th-sortable field="code" :sort-field="$sortField" :sort-direction="$sortDirection">Code</x-th-sortable>
+                                <x-th-sortable field="title" :sort-field="$sortField" :sort-direction="$sortDirection">Title</x-th-sortable>
+                                <x-th-sortable field="sdg_id" :sort-field="$sortField" :sort-direction="$sortDirection">SDG</x-th-sortable>
                                 <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Status</th>
                                 <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">Actions</th>
                             </tr>
@@ -84,7 +84,7 @@
                             @forelse($indicators as $indicator)
                                 <tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
                                     <td class="px-4 py-3 whitespace-nowrap">
-                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-indigo-200 dark:ring-indigo-800 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/30">
+                                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-brand-200 dark:ring-brand-800 text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/30">
                                             {{ $indicator->code }}
                                         </span>
                                     </td>
@@ -112,7 +112,7 @@
                                     </td>
                                     <td class="px-4 py-3 text-right whitespace-nowrap">
                                         <div class="flex justify-end items-center gap-1">
-                                            <a href="{{ route('admin.indicators.data-points', $indicator->id) }}"
+                                            <a href="{{ route('console.indicators.data-points', $indicator->id) }}"
                                                 wire:navigate
                                                 class="p-1.5 text-gray-400 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
                                                 title="Data Points">
@@ -121,8 +121,8 @@
                                                         d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                                                 </svg>
                                             </a>
-                                            <a href="{{ route('admin.indicators.edit', $indicator->id) }}" wire:navigate
-                                                class="p-1.5 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                                            <a href="{{ route('console.indicators.edit', $indicator->id) }}" wire:navigate
+                                                class="p-1.5 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
                                                 title="Edit">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

@@ -98,7 +98,7 @@ class IndicatorForm extends Component
         // Sync organizations
         $indicator->organizations()->sync($this->selectedOrganizations);
 
-        return redirect()->route('admin.indicators.index');
+        return redirect()->route('console.indicators.index');
     }
 
     public function render()

@@ -71,10 +71,28 @@ class DataImportService
             $errors[] = "Municipality '{$muniCode}' not found.";
         }
 
+        // Only check for a duplicate measurement once the referenced records are known to exist,
+        // otherwise this would just re-report the same problem as the checks above.
+        if (empty($errors)) {
+            $indicator = Indicator::where('code', $code)->first();
+            $organization = !empty($orgName) ? Organization::where('name', $orgName)->first() : null;
+            $municipality = !empty($muniCode) ? Municipality::where('code', $muniCode)->first() : null;
+
+            $duplicate = DataPoint::where('indicator_id', $indicator->id)
+                ->where('organization_id', $organization?->id)
+                ->where('municipality_id', $municipality?->id)
+                ->where('year', (int) $year)
+                ->exists();
+
+            if ($duplicate) {
+                $errors[] = 'A measurement already exists for this indicator, organization, municipality, and year.';
+            }
+        }
+
         return $errors;
     }
 
-    public function importRow(array $row, int $userId): ?DataPoint
+    public function importRow(array $row, int $userId, ?int $importBatchId = null): ?DataPoint
     {
         $indicator = Indicator::where('code', trim($row['indicator_code']))->first();
         if (!$indicator) return null;
@@ -87,19 +105,32 @@ class DataImportService
             ? Municipality::where('code', trim($row['municipality_code']))->first()
             : null;
 
+        $year = (int) $row['year'];
+
+        // A data point already exists for this indicator/organization/year/municipality
+        // combination (unique constraint) — skip instead of letting the insert crash the batch.
+        $duplicate = DataPoint::where('indicator_id', $indicator->id)
+            ->where('organization_id', $organization?->id)
+            ->where('municipality_id', $municipality?->id)
+            ->where('year', $year)
+            ->exists();
+
+        if ($duplicate) {
+            return null;
+        }
+
         return DataPoint::create([
             'indicator_id' => $indicator->id,
             'organization_id' => $organization?->id,
             'municipality_id' => $municipality?->id,
-            'year' => (int) $row['year'],
+            'import_batch_id' => $importBatchId,
+            'year' => $year,
             'value' => (float) $row['value'],
             'unit' => trim($row['unit'] ?? '') ?: $indicator->unit,
             'notes' => trim($row['notes'] ?? ''),
-            'approval_status' => 'approved',
+            'approval_status' => 'submitted',
             'submitted_by' => $userId,
             'submitted_at' => now(),
-            'reviewed_by' => $userId,
-            'reviewed_at' => now(),
         ]);
     }
 }

@@ -1,4 +1,4 @@
-<div class="py-8 px-6 lg:px-10">
+<div>
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
             <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
@@ -8,8 +8,8 @@
                 Manage classification groups for indicators
             </p>
         </div>
-        <a href="{{ route('admin.indicator-categories.create') }}" wire:navigate
-            class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+        <a href="{{ route('console.indicator-categories.create') }}" wire:navigate
+            class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
             </svg>
@@ -27,7 +27,7 @@
         <div class="p-4 border-b border-gray-200 dark:border-gray-700">
             <div class="relative max-w-md">
                 <input type="text" wire:model.live="search" placeholder="Search categories..."
-                    class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-10 pr-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                    class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-10 pr-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
                 <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor"
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -40,9 +40,9 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="border-b border-gray-200 dark:border-gray-700">
-                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Name</th>
+                        <x-th-sortable field="name" :sort-field="$sortField" :sort-direction="$sortDirection">Name</x-th-sortable>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Description</th>
-                        <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">Indicators</th>
+                        <x-th-sortable field="indicators_count" :sort-field="$sortField" :sort-direction="$sortDirection" align="center">Indicators</x-th-sortable>
                         <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">Actions</th>
                     </tr>
                 </thead>
@@ -50,9 +50,10 @@
                     @forelse($categories as $category)
                         <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
                             <td class="px-4 py-3">
-                                <span class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                <a href="{{ route('console.indicator-categories.show', $category->id) }}" wire:navigate
+                                    class="text-sm font-medium text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 transition">
                                     {{ $category->name }}
-                                </span>
+                                </a>
                             </td>
                             <td class="px-4 py-3">
                                 <span class="text-sm text-gray-600 dark:text-gray-300 line-clamp-1">
@@ -60,14 +61,22 @@
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-center">
-                                <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-400 ring-indigo-600/20">
+                                <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-brand-50 dark:bg-brand-950/30 text-brand-700 dark:text-brand-400 ring-brand-600/20">
                                     {{ $category->indicators_count }}
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <div class="flex justify-end gap-1">
-                                    <a href="{{ route('admin.indicator-categories.edit', $category->id) }}" wire:navigate
-                                        class="p-1.5 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                                    <a href="{{ route('console.indicator-categories.show', $category->id) }}" wire:navigate
+                                        class="p-1.5 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                                        title="View">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </a>
+                                    <a href="{{ route('console.indicator-categories.edit', $category->id) }}" wire:navigate
+                                        class="p-1.5 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />

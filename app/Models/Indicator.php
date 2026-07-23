@@ -10,16 +10,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Builder;
 
+use App\Traits\HasSlug;
 use App\Traits\LogsActivity;
 
 class Indicator extends Model
 {
-    use HasFactory, SoftDeletes, LogsActivity;
+    use HasFactory, SoftDeletes, HasSlug, LogsActivity;
 
     protected $fillable = [
         'sdg_id',
         'code',
         'title',
+        'slug',
         'description',
         'unit',
         'category_id',
@@ -35,6 +37,14 @@ class Indicator extends Model
         'target_year' => 'integer',
         'status_override' => 'boolean',
     ];
+
+    /**
+     * Use the slug for route model binding (public routes).
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 
     /**
      * Get the SDG this indicator belongs to

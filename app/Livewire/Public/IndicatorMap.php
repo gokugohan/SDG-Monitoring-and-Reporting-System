@@ -13,9 +13,19 @@ class IndicatorMap extends Component
     public $secondIndicatorId = null;
     public $comparisonMode = false;
 
-    public function mount($indicator = null)
+    public function mount(?Indicator $indicator = null)
     {
-        $this->indicatorId = $indicator ?? Indicator::first()?->id;
+        $this->indicatorId = $indicator?->id ?? Indicator::first()?->id;
+        $this->year = Indicator::find($this->indicatorId)?->latestYear ?? date('Y');
+    }
+
+    /**
+     * Switching indicators can leave $year pointing at a year the new
+     * indicator has no data for at all (e.g. was on 2025, new indicator's
+     * data stops at 2022) — snap back to that indicator's own latest year.
+     */
+    public function updatedIndicatorId()
+    {
         $this->year = Indicator::find($this->indicatorId)?->latestYear ?? date('Y');
     }
 
@@ -62,6 +72,13 @@ class IndicatorMap extends Component
 
         // Get all available years across all data points for the slider
         $allYears = $indicator->dataPoints()->approved()->distinct()->pluck('year')->sort()->values();
+
+        // The slider's Alpine state is initialized once from a @push('scripts') block,
+        // which only renders on the very first page load — it never sees the fresh
+        // $allYears/$year computed above when the indicator (and therefore the
+        // available years) changes. Push the current values as a browser event so
+        // the slider can resync itself on every render, not just the first one.
+        $this->dispatch('years-updated', years: $allYears->all(), year: (int) $this->year);
 
         $comparisonMapData = null;
         $secondIndicator = null;

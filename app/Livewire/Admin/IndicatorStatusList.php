@@ -3,16 +3,19 @@
 namespace App\Livewire\Admin;
 
 use App\Models\IndicatorStatus;
+use App\Livewire\Concerns\HasSortableColumns;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class IndicatorStatusList extends Component
 {
-    use WithPagination;
+    use WithPagination, HasSortableColumns;
 
     public $search = '';
     public $showDeleteModal = false;
     public $statusToDelete = null;
+    public $sortField = 'name';
+    public $sortDirection = 'asc';
 
     protected $queryString = ['search'];
 
@@ -47,7 +50,7 @@ class IndicatorStatusList extends Component
                     ->orWhere('description', 'like', '%' . $this->search . '%');
             })
             ->withCount('indicators')
-            ->orderBy('name')
+            ->orderBy(in_array($this->sortField, ['name', 'indicators_count']) ? $this->sortField : 'name', $this->sortDirection)
             ->paginate(10);
 
         return view('livewire.admin.indicator-status-list', [

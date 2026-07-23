@@ -49,7 +49,7 @@ class IndicatorCategoryForm extends Component
             session()->flash('message', 'Category created successfully.');
         }
 
-        return redirect()->route('admin.indicator-categories.index');
+        return redirect()->route('console.indicator-categories.index');
     }
 
     public function render()

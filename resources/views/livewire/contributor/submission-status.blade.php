@@ -1,5 +1,5 @@
-<div class="py-8 px-6 lg:px-10">
-    <div class="max-w-7xl mx-auto">
+<div>
+    <div>
         <div class="mb-8">
             <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
                 Submission Status
@@ -13,14 +13,14 @@
         <div class="flex gap-2 mb-6">
             <button wire:click="$set('statusFilter', '')"
                 class="px-4 py-2 rounded-lg text-sm font-medium transition
-                    {{ !$statusFilter ? 'bg-indigo-600 text-white shadow-sm' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700' }}">
+                    {{ !$statusFilter ? 'bg-brand-600 text-white shadow-sm' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700' }}">
                 All
             </button>
             @foreach(['submitted' => 'Pending', 'approved' => 'Approved', 'rejected' => 'Rejected'] as $status => $label)
                 <button wire:click="$set('statusFilter', '{{ $status }}')"
                     class="px-4 py-2 rounded-lg text-sm font-medium transition
                         {{ $statusFilter === $status
-                            ? 'bg-indigo-600 text-white shadow-sm'
+                            ? 'bg-brand-600 text-white shadow-sm'
                             : 'bg-gray-100 dark:bg-gray-800 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700' }}">
                     {{ $label }}
                     <span class="ml-1 px-1.5 py-0.5 rounded-md text-xs {{ $statusFilter === $status ? 'bg-white/20' : 'bg-gray-200 dark:bg-gray-700' }}">

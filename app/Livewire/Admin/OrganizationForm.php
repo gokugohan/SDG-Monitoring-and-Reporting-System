@@ -71,7 +71,7 @@ class OrganizationForm extends Component
             session()->flash('message', 'Organization created successfully.');
         }
 
-        return redirect()->route('admin.organizations.index');
+        return redirect()->route('console.organizations.index');
     }
 
     public function render()

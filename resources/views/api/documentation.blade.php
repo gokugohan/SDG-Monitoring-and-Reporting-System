@@ -8,19 +8,19 @@
 </head>
 <body class="bg-gray-50 text-gray-900 font-sans">
     <div class="max-w-4xl mx-auto py-16 px-6">
-        <div class="mb-12">
-            <h1 class="text-4xl font-black tracking-tight mb-2">SDG Monitoring API</h1>
-            <p class="text-gray-500 text-sm">Public REST API v1 for accessing SDG data for Timor-Leste</p>
-            <div class="mt-4 flex gap-3">
-                <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">v1.0</span>
-                <span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-bold">Rate Limit: 60 req/min</span>
-                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">Read-Only</span>
+        <div class="mb-8">
+            <h1 class="text-2xl font-semibold mb-2">SDG Monitoring API</h1>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">Public REST API v1 for accessing SDG data for Timor-Leste</p>
+            <div class="mt-4 flex gap-2">
+                <span class="inline-flex items-center rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">v1.0</span>
+                <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20">Rate Limit: 60 req/min</span>
+                <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20">Read-Only</span>
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-gray-200 p-8 mb-8">
-            <h2 class="text-lg font-black uppercase tracking-tight mb-1">Base URL</h2>
-            <code class="text-indigo-600 bg-indigo-50 px-4 py-2 rounded-lg block mt-3 text-sm font-bold">{{ url('/api/v1') }}</code>
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6 shadow-sm">
+            <h2 class="text-sm font-semibold mb-2">Base URL</h2>
+            <code class="text-indigo-600 bg-indigo-50 dark:bg-indigo-950/30 px-4 py-2 rounded-lg block mt-2 text-sm font-medium">{{ url('/api/v1') }}</code>
         </div>
 
         @php
@@ -86,31 +86,31 @@
             ];
         @endphp
 
-        <div class="space-y-6">
+        <div class="space-y-4">
             @foreach($endpoints as $ep)
-                <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-                    <div class="px-8 py-5 flex items-center gap-4 border-b border-gray-100">
-                        <span class="px-3 py-1 bg-emerald-600 text-white rounded-lg text-xs font-black">{{ $ep['method'] }}</span>
-                        <code class="text-sm font-bold text-gray-800">/api/v1{{ $ep['path'] }}</code>
+                <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm">
+                    <div class="px-6 py-4 flex items-center gap-3 border-b border-gray-200 dark:border-gray-700">
+                        <span class="inline-flex items-center rounded-md bg-emerald-600 px-2 py-1 text-xs font-medium text-white">{{ $ep['method'] }}</span>
+                        <code class="text-sm font-medium text-gray-900 dark:text-gray-100">/api/v1{{ $ep['path'] }}</code>
                     </div>
-                    <div class="px-8 py-5">
-                        <p class="text-sm text-gray-600 mb-4">{{ $ep['description'] }}</p>
+                    <div class="px-6 py-4">
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">{{ $ep['description'] }}</p>
                         @if(count($ep['params']) > 0)
-                            <div class="text-xs font-black uppercase text-gray-400 tracking-widest mb-3">Query Parameters</div>
+                            <div class="text-xs font-medium text-gray-700 dark:text-gray-300 mb-3">Query Parameters</div>
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="border-b border-gray-100">
-                                        <th class="text-left py-2 text-xs font-bold text-gray-400 w-1/4">Parameter</th>
-                                        <th class="text-left py-2 text-xs font-bold text-gray-400 w-1/6">Type</th>
-                                        <th class="text-left py-2 text-xs font-bold text-gray-400">Description</th>
+                                    <tr class="border-b border-gray-200 dark:border-gray-700">
+                                        <th class="text-left py-2 text-xs font-medium text-gray-500 dark:text-gray-400 w-1/4">Parameter</th>
+                                        <th class="text-left py-2 text-xs font-medium text-gray-500 dark:text-gray-400 w-1/6">Type</th>
+                                        <th class="text-left py-2 text-xs font-medium text-gray-500 dark:text-gray-400">Description</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($ep['params'] as $param)
-                                        <tr class="border-b border-gray-50">
-                                            <td class="py-2"><code class="text-indigo-600 font-bold">{{ $param['name'] }}</code></td>
-                                            <td class="py-2 text-gray-500">{{ $param['type'] }}</td>
-                                            <td class="py-2 text-gray-600">{{ $param['desc'] }}</td>
+                                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                                            <td class="py-2"><code class="text-indigo-600 dark:text-indigo-400 font-medium">{{ $param['name'] }}</code></td>
+                                            <td class="py-2 text-gray-600 dark:text-gray-400">{{ $param['type'] }}</td>
+                                            <td class="py-2 text-gray-600 dark:text-gray-400">{{ $param['desc'] }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -121,11 +121,11 @@
             @endforeach
         </div>
 
-        <div class="mt-12 bg-gray-900 rounded-2xl p-8 text-white">
-            <h2 class="text-lg font-black uppercase tracking-tight mb-4">Example Request</h2>
+        <div class="mt-8 bg-gray-900 dark:bg-gray-950 rounded-xl p-6 text-white border border-gray-800">
+            <h2 class="text-sm font-semibold mb-4">Example Request</h2>
             <code class="text-emerald-400 text-sm block">curl {{ url('/api/v1/sdgs') }}</code>
             <div class="mt-6">
-                <h3 class="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">Example Response</h3>
+                <h3 class="text-xs font-medium text-gray-400 mb-3">Example Response</h3>
                 <pre class="text-xs text-gray-300 overflow-x-auto"><code>{
   "data": [
     {
@@ -141,7 +141,7 @@
             </div>
         </div>
 
-        <div class="mt-8 text-center text-xs text-gray-400">
+        <div class="mt-8 text-center text-xs text-gray-500 dark:text-gray-400">
             SDG Monitoring and Reporting System - Government of Timor-Leste
         </div>
     </div>

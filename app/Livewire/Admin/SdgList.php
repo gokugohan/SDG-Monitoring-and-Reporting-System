@@ -3,16 +3,19 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Sdg;
+use App\Livewire\Concerns\HasSortableColumns;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class SdgList extends Component
 {
-    use WithPagination;
+    use WithPagination, HasSortableColumns;
 
     public $search = '';
     public $showDeleteModal = false;
     public $sdgToDelete = null;
+    public $sortField = 'number';
+    public $sortDirection = 'asc';
 
     protected $queryString = ['search'];
 
@@ -47,7 +50,7 @@ class SdgList extends Component
                     ->orWhere('number', 'like', '%' . $this->search . '%');
             })
             ->withCount('indicators')
-            ->orderBy('number')
+            ->orderBy(in_array($this->sortField, ['number', 'title', 'indicators_count']) ? $this->sortField : 'number', $this->sortDirection)
             ->paginate(10);
 
         return view('livewire.admin.sdg-list', [

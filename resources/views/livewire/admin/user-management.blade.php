@@ -1,6 +1,6 @@
 <div>
-    <div class="py-8 px-6 lg:px-10">
-        <div class="max-w-7xl mx-auto">
+    <div>
+        <div>
             <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-6">
                 <div>
                     <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
@@ -10,8 +10,8 @@
                         Manage user accounts and access roles
                     </p>
                 </div>
-                <a href="{{ route('admin.users.create') }}" wire:navigate
-                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+                <a href="{{ route('console.users.create') }}" wire:navigate
+                    class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
@@ -28,7 +28,7 @@
                         <div class="relative">
                             <input type="text" wire:model.live="search"
                                 placeholder="Search by name or email..."
-                                class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-10 pr-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                                class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-10 pr-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
                             <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -39,7 +39,7 @@
                     <div class="space-y-1">
                         <label class="text-xs font-medium text-gray-700 dark:text-gray-300">Role</label>
                         <select wire:model.live="filterRole"
-                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
                             <option value="">All Roles</option>
                             <option value="admin">Admin</option>
                             <option value="contributor">Contributor</option>
@@ -47,6 +47,23 @@
                         </select>
                     </div>
                 </div>
+            </div>
+
+            <!-- Sort -->
+            <div class="mb-6 flex items-center gap-2">
+                <span class="text-xs font-medium text-gray-500 dark:text-gray-400">Sort by:</span>
+                @foreach(['name' => 'Name', 'email' => 'Email', 'role' => 'Role', 'created_at' => 'Joined'] as $field => $label)
+                    <button wire:click="sortBy('{{ $field }}')" type="button"
+                        class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition
+                            {{ $sortField === $field ? 'bg-brand-50 dark:bg-brand-950/30 text-brand-700 dark:text-brand-400' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800' }}">
+                        {{ $label }}
+                        @if($sortField === $field)
+                            <svg class="h-3 w-3 {{ $sortDirection === 'desc' ? 'rotate-180' : '' }} transition-transform" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 3a1 1 0 01.7.29l3 3a1 1 0 01-1.4 1.42L10 5.42 7.7 7.7a1 1 0 01-1.4-1.42l3-3A1 1 0 0110 3z" clip-rule="evenodd" />
+                            </svg>
+                        @endif
+                    </button>
+                @endforeach
             </div>
 
             <!-- Flash Messages -->
@@ -61,23 +78,24 @@
             <!-- User Cards -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @forelse($users as $user)
-                    <div class="glass-card p-5 border-l-4 {{ $user->role === 'admin' ? 'border-l-red-500' : ($user->role === 'contributor' ? 'border-l-indigo-600' : 'border-l-emerald-500') }}">
+                    <div class="glass-card p-5 border-l-4 {{ $user->role === 'admin' ? 'border-l-red-500' : ($user->role === 'contributor' ? 'border-l-brand-600' : 'border-l-emerald-500') }}">
                         <div class="flex justify-between items-start mb-4">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-sm font-medium text-gray-500 dark:text-gray-400">
                                     {{ substr($user->name, 0, 1) }}
                                 </div>
                                 <div class="flex flex-col">
-                                    <h4 class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                    <a href="{{ route('console.users.show', $user->id) }}" wire:navigate
+                                        class="text-sm font-medium text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 transition">
                                         {{ $user->name }}
-                                    </h4>
+                                    </a>
                                     <span class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ $user->email }}</span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset {{ $user->role === 'admin' ? 'bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 ring-red-600/20' : ($user->role === 'contributor' ? 'bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-400 ring-indigo-600/20' : 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 ring-emerald-600/20') }}">
+                            <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset {{ $user->role === 'admin' ? 'bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 ring-red-600/20' : ($user->role === 'contributor' ? 'bg-brand-50 dark:bg-brand-950/30 text-brand-700 dark:text-brand-400 ring-brand-600/20' : 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 ring-emerald-600/20') }}">
                                 {{ ucfirst($user->role) }}
                             </span>
                             @if($user->organization)
@@ -88,10 +106,16 @@
                         </div>
 
                         <div class="flex justify-between items-center pt-4 border-t border-gray-100 dark:border-gray-800">
-                            <a href="{{ route('admin.users.edit', $user->id) }}" wire:navigate
-                                class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition">
-                                Edit
-                            </a>
+                            <div class="flex items-center gap-3">
+                                <a href="{{ route('console.users.show', $user->id) }}" wire:navigate
+                                    class="text-sm font-medium text-gray-600 hover:text-brand-600 dark:text-gray-400 dark:hover:text-brand-400 transition">
+                                    View
+                                </a>
+                                <a href="{{ route('console.users.edit', $user->id) }}" wire:navigate
+                                    class="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 transition">
+                                    Edit
+                                </a>
+                            </div>
 
                             @if($user->id !== auth()->id())
                                 <button wire:click="confirmDelete({{ $user->id }})"

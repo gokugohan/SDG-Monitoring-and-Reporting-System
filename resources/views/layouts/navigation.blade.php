@@ -26,21 +26,21 @@
 
                     @auth
                         @if(Auth::user()->isAdmin())
-                            <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
+                            <x-nav-link :href="route('console.dashboard')" :active="request()->routeIs('console.dashboard')">
                                 {{ __('Admin Dashboard') }}
                             </x-nav-link>
-                            <x-nav-link :href="route('admin.sdgs.index')" :active="request()->routeIs('admin.sdgs.*')">
+                            <x-nav-link :href="route('console.sdgs.index')" :active="request()->routeIs('console.sdgs.*')">
                                 {{ __('SDGs') }}
                             </x-nav-link>
-                            <x-nav-link :href="route('admin.indicators.index')"
-                                :active="request()->routeIs('admin.indicators.*')">
+                            <x-nav-link :href="route('console.indicators.index')"
+                                :active="request()->routeIs('console.indicators.*')">
                                 {{ __('Indicators') }}
                             </x-nav-link>
-                            <x-nav-link :href="route('admin.organizations.index')"
-                                :active="request()->routeIs('admin.organizations.*')">
+                            <x-nav-link :href="route('console.organizations.index')"
+                                :active="request()->routeIs('console.organizations.*')">
                                 {{ __('Orgs') }}
                             </x-nav-link>
-                            <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
+                            <x-nav-link :href="route('console.users.index')" :active="request()->routeIs('console.users.*')">
                                 {{ __('Users') }}
                             </x-nav-link>
                         @endif

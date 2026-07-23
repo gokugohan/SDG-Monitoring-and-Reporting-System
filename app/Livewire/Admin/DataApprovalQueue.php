@@ -5,17 +5,20 @@ namespace App\Livewire\Admin;
 use App\Models\DataPoint;
 use App\Notifications\DataApprovedNotification;
 use App\Notifications\DataRejectedNotification;
+use App\Livewire\Concerns\HasSortableColumns;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class DataApprovalQueue extends Component
 {
-    use WithPagination;
+    use WithPagination, HasSortableColumns;
 
     public $statusFilter = 'submitted';
     public $showRejectModal = false;
     public $rejectingId = null;
     public $rejectionReason = '';
+    public $sortField = 'submitted_at';
+    public $sortDirection = 'desc';
 
     public function approve(int $id): void
     {
@@ -68,9 +71,12 @@ class DataApprovalQueue extends Component
 
     public function render()
     {
+        $sortable = ['year', 'value', 'submitted_at'];
+        $sortField = in_array($this->sortField, $sortable) ? $this->sortField : 'submitted_at';
+
         $dataPoints = DataPoint::with(['indicator.sdg', 'organization', 'submitter', 'municipality'])
             ->when($this->statusFilter, fn($q) => $q->where('approval_status', $this->statusFilter))
-            ->orderBy('submitted_at', 'desc')
+            ->orderBy($sortField, $this->sortDirection)
             ->paginate(15);
 
         $counts = [

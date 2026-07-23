@@ -59,7 +59,7 @@ class MunicipalityForm extends Component
             session()->flash('message', 'Geographical domain registered successfully.');
         }
 
-        return redirect()->route('admin.municipalities.index');
+        return redirect()->route('console.municipalities.index');
     }
 
     public function render()

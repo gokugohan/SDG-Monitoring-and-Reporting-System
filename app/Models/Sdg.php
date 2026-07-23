@@ -6,15 +6,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+use App\Traits\HasSlug;
 use App\Traits\LogsActivity;
 
 class Sdg extends Model
 {
-    use HasFactory, LogsActivity;
+    use HasFactory, HasSlug, LogsActivity;
 
     protected $fillable = [
         'number',
         'title',
+        'slug',
         'description',
         'icon_url',
         'color_code',
@@ -23,6 +25,14 @@ class Sdg extends Model
     protected $casts = [
         'number' => 'integer',
     ];
+
+    /**
+     * Use the slug for route model binding (public routes).
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 
     /**
      * Get all indicators for this SDG
@@ -127,11 +137,22 @@ class Sdg extends Model
     }
 
     /**
-     * Get trend data for chart visualization (last 3 years)
+     * The most recent year with any approved data, used as the default
+     * reporting year everywhere below instead of a year that would need
+     * updating by hand every time a new reporting cycle starts.
+     */
+    public static function latestApprovedYear(): int
+    {
+        return DataPoint::approved()->max('year') ?? (int) date('Y');
+    }
+
+    /**
+     * Get trend data for chart visualization (last 3 years with data)
      */
     public function getTrendData(): array
     {
-        $years = [2022, 2023, 2024];
+        $latestYear = self::latestApprovedYear();
+        $years = [$latestYear - 2, $latestYear - 1, $latestYear];
         $data = [];
 
         foreach ($years as $year) {
@@ -150,8 +171,9 @@ class Sdg extends Model
     /**
      * Get municipality rankings for this SDG
      */
-    public function getMunicipalityRankings(int $year = 2024): array
+    public function getMunicipalityRankings(?int $year = null): array
     {
+        $year ??= self::latestApprovedYear();
         $municipalities = \App\Models\Municipality::all();
         $rankings = [];
 

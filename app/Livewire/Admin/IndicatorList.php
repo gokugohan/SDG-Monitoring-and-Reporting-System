@@ -6,12 +6,13 @@ use App\Models\Indicator;
 use App\Models\Sdg;
 use App\Models\IndicatorCategory;
 use App\Models\IndicatorStatus;
+use App\Livewire\Concerns\HasSortableColumns;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class IndicatorList extends Component
 {
-    use WithPagination;
+    use WithPagination, HasSortableColumns;
 
     public $search = '';
     public $filterSdg = '';
@@ -19,6 +20,8 @@ class IndicatorList extends Component
     public $filterStatus = '';
     public $showDeleteModal = false;
     public $indicatorToDelete = null;
+    public $sortField = 'code';
+    public $sortDirection = 'asc';
 
     protected $queryString = ['search', 'filterSdg', 'filterCategory', 'filterStatus'];
 
@@ -79,7 +82,7 @@ class IndicatorList extends Component
             ->when($this->filterStatus, function ($query) {
                 $query->where('status_id', $this->filterStatus);
             })
-            ->orderBy('code')
+            ->orderBy(in_array($this->sortField, ['code', 'title', 'sdg_id']) ? $this->sortField : 'code', $this->sortDirection)
             ->paginate(15);
 
         $sdgs = Sdg::orderBy('number')->get();

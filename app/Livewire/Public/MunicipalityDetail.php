@@ -30,10 +30,12 @@ class MunicipalityDetail extends Component
         $municipality = Municipality::findOrFail($this->municipalityId);
 
         // Fetch all SDGs with performance data for this municipality
-        $sdgs = Sdg::all()->map(function ($sdg) use ($municipality) {
-            $score = $this->getMunicipalityScoreForSdg($sdg, $municipality->id, 2024);
+        $latestYear = Sdg::latestApprovedYear();
+        $sdgs = Sdg::all()->map(function ($sdg) use ($municipality, $latestYear) {
+            $score = $this->getMunicipalityScoreForSdg($sdg, $municipality->id, $latestYear);
             return [
                 'id' => $sdg->id,
+                'slug' => $sdg->slug,
                 'number' => $sdg->number,
                 'title' => $sdg->title,
                 'score' => $score,
@@ -97,7 +99,7 @@ class MunicipalityDetail extends Component
     {
         $indicators = $sdg->indicators()->with([
             'dataPoints' => function ($q) use ($municipalityId, $year) {
-                $q->where('municipality_id', $municipalityId)->where('year', $year);
+                $q->approved()->where('municipality_id', $municipalityId)->where('year', $year);
             }
         ])->get();
 

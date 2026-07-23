@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -57,6 +58,38 @@ class User extends Authenticatable
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class);
+    }
+
+    /**
+     * Data points this user submitted (manual entry or CSV import)
+     */
+    public function submittedDataPoints(): HasMany
+    {
+        return $this->hasMany(DataPoint::class, 'submitted_by');
+    }
+
+    /**
+     * Data points this user reviewed (approved or rejected)
+     */
+    public function reviewedDataPoints(): HasMany
+    {
+        return $this->hasMany(DataPoint::class, 'reviewed_by');
+    }
+
+    /**
+     * CSV import batches this user ran
+     */
+    public function importBatches(): HasMany
+    {
+        return $this->hasMany(ImportBatch::class);
+    }
+
+    /**
+     * Audit trail of actions this user performed across the system
+     */
+    public function activityLogs(): HasMany
+    {
+        return $this->hasMany(ActivityLog::class);
     }
 
     /**

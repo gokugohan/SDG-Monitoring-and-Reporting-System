@@ -54,7 +54,7 @@ class IndicatorStatusForm extends Component
             session()->flash('message', 'Lifecycle status established in registry.');
         }
 
-        return redirect()->route('admin.indicator-statuses.index');
+        return redirect()->route('console.indicator-statuses.index');
     }
 
     public function render()

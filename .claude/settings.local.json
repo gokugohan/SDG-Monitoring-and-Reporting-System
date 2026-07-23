@@ -4,7 +4,8 @@
       "Bash(php artisan route:list:*)",
       "Bash(composer require:*)",
       "Bash(php artisan make:migration:*)",
-      "Bash(php artisan migrate:*)"
+      "Bash(php artisan migrate:*)",
+      "Bash(npm run build:*)"
     ]
   }
 }

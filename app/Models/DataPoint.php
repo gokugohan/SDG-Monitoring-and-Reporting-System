@@ -18,6 +18,7 @@ class DataPoint extends Model
         'indicator_id',
         'municipality_id',
         'organization_id',
+        'import_batch_id',
         'year',
         'value',
         'unit',
@@ -82,6 +83,14 @@ class DataPoint extends Model
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    /**
+     * Get the CSV import batch this data point came from, if any
+     */
+    public function importBatch(): BelongsTo
+    {
+        return $this->belongsTo(ImportBatch::class);
     }
 
     /**

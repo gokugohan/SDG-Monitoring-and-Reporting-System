@@ -34,9 +34,18 @@
     }
 
     body {
-        @apply selection:bg-indigo-100 selection:text-indigo-900;
+        @apply selection:bg-accent-100 selection:text-accent-900;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Buttons never get a default pointer cursor in browsers; enforce it globally
+       instead of adding cursor-pointer to every button markup individually. */
+    button:not(:disabled),
+    [type='button']:not(:disabled),
+    [type='submit']:not(:disabled),
+    [role='button']:not(:disabled) {
+        cursor: pointer;
     }
 
     /* Premium Scrollbar */

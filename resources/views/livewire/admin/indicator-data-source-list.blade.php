@@ -1,4 +1,4 @@
-<div class="py-8 px-6 lg:px-10">
+<div>
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
             <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
@@ -8,8 +8,8 @@
                 Manage indicator-to-organization data source assignments
             </p>
         </div>
-        <a href="{{ route('admin.indicator-data-sources.create') }}" wire:navigate
-            class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+        <a href="{{ route('console.indicator-data-sources.create') }}" wire:navigate
+            class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
             </svg>
@@ -25,14 +25,25 @@
 
     <div class="glass-card mb-8">
         <div class="p-4 border-b border-gray-200 dark:border-gray-700">
-            <div class="relative max-w-md">
-                <input type="text" wire:model.live="search" placeholder="Search indicators or organizations..."
-                    class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-10 pr-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
-                <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor"
-                    viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div class="relative md:col-span-2">
+                    <input type="text" wire:model.live="search" placeholder="Search indicators or organizations..."
+                        class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-10 pr-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
+                    <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <select wire:model.live="filterOrganization"
+                        class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
+                        <option value="">All Organizations</option>
+                        @foreach($organizations as $org)
+                            <option value="{{ $org->id }}">{{ $org->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
             </div>
         </div>
 
@@ -42,8 +53,9 @@
                     <tr class="border-b border-gray-200 dark:border-gray-700">
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Indicator</th>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Organization</th>
-                        <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">Type</th>
+                        <x-th-sortable field="preferred_source" :sort-field="$sortField" :sort-direction="$sortDirection" align="center">Type</x-th-sortable>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Notes</th>
+                        <x-th-sortable field="created_at" :sort-field="$sortField" :sort-direction="$sortDirection">Added</x-th-sortable>
                         <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">Actions</th>
                     </tr>
                 </thead>
@@ -68,7 +80,7 @@
                             </td>
                             <td class="px-4 py-3 text-center">
                                 @if($source->preferred_source)
-                                    <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-indigo-50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-400 ring-indigo-600/20">
+                                    <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset bg-brand-50 dark:bg-brand-950/30 text-brand-700 dark:text-brand-400 ring-brand-600/20">
                                         Primary
                                     </span>
                                 @else
@@ -80,10 +92,11 @@
                                     {{ $source->notes ?: 'No notes.' }}
                                 </span>
                             </td>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{{ $source->created_at->format('M j, Y') }}</td>
                             <td class="px-4 py-3 text-right">
                                 <div class="flex justify-end gap-1">
-                                    <a href="{{ route('admin.indicator-data-sources.edit', $source->id) }}" wire:navigate
-                                        class="p-1.5 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                                    <a href="{{ route('console.indicator-data-sources.edit', $source->id) }}" wire:navigate
+                                        class="p-1.5 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -101,7 +114,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-4 py-16 text-center text-sm text-gray-500 dark:text-gray-400">
+                            <td colspan="6" class="px-4 py-16 text-center text-sm text-gray-500 dark:text-gray-400">
                                 No data sources found.
                             </td>
                         </tr>

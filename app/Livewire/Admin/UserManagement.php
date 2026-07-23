@@ -4,17 +4,20 @@ namespace App\Livewire\Admin;
 
 use App\Models\User;
 use App\Models\Organization;
+use App\Livewire\Concerns\HasSortableColumns;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class UserManagement extends Component
 {
-    use WithPagination;
+    use WithPagination, HasSortableColumns;
 
     public $search = '';
     public $filterRole = '';
     public $showDeleteModal = false;
     public $userToDelete = null;
+    public $sortField = 'created_at';
+    public $sortDirection = 'desc';
 
     protected $queryString = ['search', 'filterRole'];
 
@@ -66,7 +69,7 @@ class UserManagement extends Component
             ->when($this->filterRole, function ($query) {
                 $query->where('role', $this->filterRole);
             })
-            ->orderBy('created_at', 'desc')
+            ->orderBy(in_array($this->sortField, ['name', 'email', 'role', 'created_at']) ? $this->sortField : 'created_at', $this->sortDirection)
             ->paginate(15);
 
         return view('livewire.admin.user-management', [

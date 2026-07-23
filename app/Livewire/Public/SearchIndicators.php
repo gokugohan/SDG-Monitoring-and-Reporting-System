@@ -18,7 +18,6 @@ class SearchIndicators extends Component
     public $filterCategory = '';
     public $filterOrg = '';
     public $sortOrder = 'asc';
-    public $viewMode = 'grid';
 
     protected $queryString = [
         'search',
@@ -27,7 +26,6 @@ class SearchIndicators extends Component
         'filterCategory',
         'filterOrg',
         'sortOrder',
-        'viewMode'
     ];
 
     public function updatingSearch()
@@ -78,7 +76,7 @@ class SearchIndicators extends Component
                 $query->where('status_id', $this->filterStatus);
             })
             ->when($this->filterCategory, function ($query) {
-                $query->where('indicator_category_id', $this->filterCategory);
+                $query->where('category_id', $this->filterCategory);
             })
             ->when($this->filterOrg, function ($query) {
                 $query->whereHas('organizations', function ($q) {

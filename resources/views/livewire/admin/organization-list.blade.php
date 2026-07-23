@@ -1,6 +1,6 @@
 <div>
-    <div class="py-8 px-6 lg:px-10">
-        <div class="max-w-7xl mx-auto">
+    <div>
+        <div>
             <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-6">
                 <div>
                     <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
@@ -10,8 +10,8 @@
                         Manage partner organizations and data sources
                     </p>
                 </div>
-                <a href="{{ route('admin.organizations.create') }}" wire:navigate
-                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+                <a href="{{ route('console.organizations.create') }}" wire:navigate
+                    class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
@@ -20,16 +20,28 @@
             </div>
 
             <div class="glass-card mb-8 p-6">
-                <div class="flex-1 max-w-xl">
-                    <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">Search</label>
-                    <div class="relative">
-                        <input type="text" wire:model.live="search" placeholder="Search by name or type..."
-                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 pl-9">
-                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">Search</label>
+                        <div class="relative">
+                            <input type="text" wire:model.live="search" placeholder="Search by name or type..."
+                                class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 pl-9">
+                            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">Type</label>
+                        <select wire:model.live="filterType"
+                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
+                            <option value="">All Types</option>
+                            @foreach($types as $type)
+                                <option value="{{ $type }}">{{ $type }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
             </div>
@@ -39,10 +51,10 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-gray-200 dark:border-gray-700">
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Name</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Type</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Indicators</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Data Points</th>
+                                <x-th-sortable field="name" :sort-field="$sortField" :sort-direction="$sortDirection">Name</x-th-sortable>
+                                <x-th-sortable field="type" :sort-field="$sortField" :sort-direction="$sortDirection">Type</x-th-sortable>
+                                <x-th-sortable field="indicators_count" :sort-field="$sortField" :sort-direction="$sortDirection">Indicators</x-th-sortable>
+                                <x-th-sortable field="data_points_count" :sort-field="$sortField" :sort-direction="$sortDirection">Data Points</x-th-sortable>
                                 <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">Actions</th>
                             </tr>
                         </thead>
@@ -51,13 +63,14 @@
                                 <tr class="group hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
                                     <td class="px-4 py-3">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-xs font-medium">
+                                            <div class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-950/30 flex items-center justify-center text-brand-600 dark:text-brand-400 text-xs font-medium">
                                                 {{ substr($org->name, 0, 2) }}
                                             </div>
                                             <div>
-                                                <span class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                                <a href="{{ route('console.organizations.show', $org->id) }}" wire:navigate
+                                                    class="text-sm font-medium text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 transition">
                                                     {{ $org->name }}
-                                                </span>
+                                                </a>
                                                 <p class="text-xs text-gray-500 dark:text-gray-400">{{ $org->email }}</p>
                                             </div>
                                         </div>
@@ -75,8 +88,16 @@
                                     </td>
                                     <td class="px-4 py-3 text-right whitespace-nowrap">
                                         <div class="flex justify-end items-center gap-1">
-                                            <a href="{{ route('admin.organizations.edit', $org->id) }}" wire:navigate
-                                                class="p-1.5 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                                            <a href="{{ route('console.organizations.show', $org->id) }}" wire:navigate
+                                                class="p-1.5 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                                                title="View">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                                </svg>
+                                            </a>
+                                            <a href="{{ route('console.organizations.edit', $org->id) }}" wire:navigate
+                                                class="p-1.5 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
                                                 title="Edit">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

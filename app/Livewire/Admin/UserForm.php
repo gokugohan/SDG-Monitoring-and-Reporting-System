@@ -79,7 +79,7 @@ class UserForm extends Component
             session()->flash('message', 'User created successfully.');
         }
 
-        return redirect()->route('admin.users.index');
+        return redirect()->route('console.users.index');
     }
 
     public function render()

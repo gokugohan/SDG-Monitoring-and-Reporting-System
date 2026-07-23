@@ -1,5 +1,5 @@
-<div class="py-8 px-6 lg:px-10">
-    <div class="max-w-7xl mx-auto">
+<div>
+    <div>
         <!-- Header -->
         <div class="mb-8">
             <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
@@ -23,7 +23,7 @@
                 <button wire:click="$set('statusFilter', '{{ $status }}')"
                     class="px-4 py-2 rounded-lg text-sm font-medium transition
                         {{ $statusFilter === $status
-                            ? 'bg-indigo-600 text-white shadow-sm'
+                            ? 'bg-brand-600 text-white shadow-sm'
                             : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700' }}">
                     {{ $label }}
                     <span class="ml-1 px-1.5 py-0.5 rounded-full text-xs {{ $statusFilter === $status ? 'bg-white/20' : 'bg-gray-200 dark:bg-gray-700' }}">
@@ -41,9 +41,9 @@
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Indicator</th>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Organization</th>
                         <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Municipality</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Year</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Value</th>
-                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Submitted</th>
+                        <x-th-sortable field="year" :sort-field="$sortField" :sort-direction="$sortDirection">Year</x-th-sortable>
+                        <x-th-sortable field="value" :sort-field="$sortField" :sort-direction="$sortDirection">Value</x-th-sortable>
+                        <x-th-sortable field="submitted_at" :sort-field="$sortField" :sort-direction="$sortDirection">Submitted</x-th-sortable>
                         <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">Actions</th>
                     </tr>
                 </thead>
@@ -112,7 +112,7 @@
                         <div>
                             <label class="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1 block">Reason for rejection</label>
                             <textarea wire:model="rejectionReason" rows="3"
-                                class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                                class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
                                 placeholder="Explain why this submission is being rejected..."></textarea>
                             @error('rejectionReason') <span class="text-red-600 dark:text-red-400 text-xs">{{ $message }}</span> @enderror
                         </div>

@@ -1,4 +1,4 @@
-<div class="py-8 px-6 lg:px-10">
+<div>
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
             <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
@@ -8,8 +8,8 @@
                 Manage municipalities and administrative divisions
             </p>
         </div>
-        <a href="{{ route('admin.municipalities.create') }}" wire:navigate
-            class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+        <a href="{{ route('console.municipalities.create') }}" wire:navigate
+            class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
             </svg>
@@ -27,7 +27,7 @@
         <div class="p-4 border-b border-gray-200 dark:border-gray-700">
             <div class="relative max-w-md">
                 <input type="text" wire:model.live="search" placeholder="Search municipalities..."
-                    class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-10 pr-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
+                    class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-10 pr-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20">
                 <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor"
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -40,11 +40,11 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="border-b border-gray-200 dark:border-gray-700">
-                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Name</th>
-                        <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">Code</th>
-                        <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">Type</th>
-                        <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">Area (km²)</th>
-                        <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400">Data Points</th>
+                        <x-th-sortable field="name" :sort-field="$sortField" :sort-direction="$sortDirection">Name</x-th-sortable>
+                        <x-th-sortable field="code" :sort-field="$sortField" :sort-direction="$sortDirection" align="center">Code</x-th-sortable>
+                        <x-th-sortable field="type" :sort-field="$sortField" :sort-direction="$sortDirection" align="center">Type</x-th-sortable>
+                        <x-th-sortable field="area" :sort-field="$sortField" :sort-direction="$sortDirection" align="center">Area (km²)</x-th-sortable>
+                        <x-th-sortable field="data_points_count" :sort-field="$sortField" :sort-direction="$sortDirection" align="center">Data Points</x-th-sortable>
                         <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">Actions</th>
                     </tr>
                 </thead>
@@ -52,9 +52,10 @@
                     @forelse($municipalities as $municipality)
                         <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
                             <td class="px-4 py-3">
-                                <span class="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                <a href="{{ route('console.municipalities.show', $municipality->id) }}" wire:navigate
+                                    class="text-sm font-medium text-gray-900 dark:text-gray-100 hover:text-brand-600 dark:hover:text-brand-400 transition">
                                     {{ $municipality->name }}
-                                </span>
+                                </a>
                             </td>
                             <td class="px-4 py-3 text-center">
                                 <code class="text-xs bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-gray-600 dark:text-gray-300">
@@ -78,8 +79,16 @@
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <div class="flex justify-end gap-1">
-                                    <a href="{{ route('admin.municipalities.edit', $municipality->id) }}" wire:navigate
-                                        class="p-1.5 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                                    <a href="{{ route('console.municipalities.show', $municipality->id) }}" wire:navigate
+                                        class="p-1.5 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                                        title="View">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </a>
+                                    <a href="{{ route('console.municipalities.edit', $municipality->id) }}" wire:navigate
+                                        class="p-1.5 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />

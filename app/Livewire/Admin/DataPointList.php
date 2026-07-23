@@ -5,12 +5,13 @@ namespace App\Livewire\Admin;
 use App\Models\DataPoint;
 use App\Models\Indicator;
 use App\Models\Organization;
+use App\Livewire\Concerns\HasSortableColumns;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class DataPointList extends Component
 {
-    use WithPagination;
+    use WithPagination, HasSortableColumns;
 
     public $indicatorId;
     public $filterYear = '';
@@ -18,6 +19,8 @@ class DataPointList extends Component
     public $filterMunicipality = '';
     public $showDeleteModal = false;
     public $dataPointToDelete = null;
+    public $sortField = 'year';
+    public $sortDirection = 'desc';
 
     protected $queryString = ['filterYear', 'filterOrganization', 'filterMunicipality'];
 
@@ -59,6 +62,11 @@ class DataPointList extends Component
         }
     }
 
+    protected function sortColumn(): string
+    {
+        return in_array($this->sortField, ['year', 'value']) ? $this->sortField : 'year';
+    }
+
     public function render()
     {
         $indicator = Indicator::with('sdg')->findOrFail($this->indicatorId);
@@ -75,7 +83,7 @@ class DataPointList extends Component
             ->when($this->filterMunicipality, function ($query) {
                 $query->where('municipality_id', $this->filterMunicipality);
             })
-            ->orderBy('year', 'desc')
+            ->orderBy($this->sortColumn(), $this->sortDirection)
             ->paginate(15);
 
         $years = DataPoint::where('indicator_id', $this->indicatorId)

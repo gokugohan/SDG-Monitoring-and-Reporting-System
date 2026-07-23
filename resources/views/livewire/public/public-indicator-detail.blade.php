@@ -1,79 +1,67 @@
 <div>
     <!-- Navigation Breadcrumb -->
-    <div class="mb-10 flex items-center gap-3">
+    <nav class="mb-8 flex items-center gap-2" aria-label="{{ __('Breadcrumb') }}">
         <a href="{{ route('home') }}" wire:navigate
-            class="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-indigo-600 transition">{{ __('Portal') }}</a>
-        <svg class="w-3 h-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
+            class="text-xs font-medium text-ink-500 transition-colors hover:text-accent-700 dark:text-ink-400 dark:hover:text-accent-400">{{ __('Portal') }}</a>
+        <svg class="h-3 w-3 text-ink-300 dark:text-ink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
-        <a href="{{ route('public.sdgs.detail', $indicator->sdg_id) }}" wire:navigate
-            class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-indigo-600 transition">
+        <a href="{{ route('public.sdgs.detail', $indicator->sdg) }}" wire:navigate
+            class="flex items-center gap-2 text-xs font-medium text-ink-500 transition-colors hover:text-accent-700 dark:text-ink-400 dark:hover:text-accent-400">
             <img src="{{ asset('assets/images/sdgs/sdg-' . $indicator->sdg->number . '.png') }}"
-                class="w-5 h-5 rounded shadow-sm">
+                class="h-4 w-4 rounded" alt="">
             {{ __('Goal') }} {{ $indicator->sdg->number }}</a>
-        <svg class="w-3 h-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7" />
+        <svg class="h-3 w-3 text-ink-300 dark:text-ink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
-        <span class="text-[10px] font-black uppercase tracking-widest text-indigo-600">{{ $indicator->code }}</span>
-    </div>
+        <span class="text-xs font-medium text-accent-700 dark:text-accent-400">{{ $indicator->code }}</span>
+    </nav>
 
     <!-- Header Section -->
-    <div class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+    <div class="mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div class="max-w-4xl">
-            <h1 class="text-5xl font-black text-gray-900 dark:text-gray-100 tracking-tighter leading-tight mb-4 group">
+            <h1 class="mb-2 font-heading text-3xl font-semibold text-ink-900 dark:text-white">
                 {{ $indicator->title }}
             </h1>
-            <p class="text-lg text-gray-500 font-medium leading-relaxed">
+            <p class="text-sm leading-relaxed text-ink-600 dark:text-ink-400">
                 {{ $indicator->description ?? __('Monitoring sustainable development progress through rigorous data collection and analysis.') }}
             </p>
         </div>
-        <div class="flex gap-3">
-            <button wire:click="exportData"
-                class="px-6 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-3xl font-black text-[10px] uppercase tracking-widest hover:bg-indigo-600 dark:hover:bg-indigo-500 hover:text-white transition shadow-2xl">
+        <div class="flex flex-wrap gap-2">
+            <button wire:click="exportData" type="button"
+                class="cursor-pointer rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-ink-800 dark:bg-white dark:text-ink-900 dark:hover:bg-ink-200">
                 {{ __('Export CSV') }}
             </button>
-            <a href="{{ route('admin.reports.indicator.pdf', $indicator->id) }}"
-                class="px-6 py-4 bg-red-600 text-white rounded-3xl font-black text-[10px] uppercase tracking-widest hover:bg-red-700 transition shadow-2xl inline-flex items-center">
+            <a href="{{ route('console.reports.indicator.pdf', $indicator->id) }}"
+                class="inline-flex cursor-pointer items-center rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-red-700">
                 {{ __('PDF Report') }}
             </a>
-            <a href="{{ route('admin.reports.indicator.excel', $indicator->id) }}"
-                class="px-6 py-4 bg-emerald-600 text-white rounded-3xl font-black text-[10px] uppercase tracking-widest hover:bg-emerald-700 transition shadow-2xl inline-flex items-center">
+            <a href="{{ route('console.reports.indicator.excel', $indicator->id) }}"
+                class="inline-flex cursor-pointer items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-700">
                 {{ __('Excel Report') }}
             </a>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <!-- Left Analysis Column -->
-        <div class="lg:col-span-4 space-y-8">
+        <div class="space-y-6 lg:col-span-4">
             <!-- Latest Status Card -->
-            <div
-                class="bg-white dark:bg-gray-900 p-10 rounded-[3rem] border border-gray-100 dark:border-gray-800 shadow-2xl shadow-gray-200/50 dark:shadow-none relative overflow-hidden group">
-                <div
-                    class="absolute top-0 right-0 w-32 h-32 bg-indigo-50 dark:bg-indigo-900/10 rounded-bl-[5rem] -mr-10 -mt-10 transition-transform group-hover:scale-110">
+            <div class="rounded-xl border border-ink-200 bg-white p-6 dark:border-ink-700 dark:bg-ink-900">
+                <span class="mb-4 block text-xs font-medium text-ink-500 dark:text-ink-400">{{ __('Current Performance') }}</span>
+                <div class="mb-6 flex items-baseline gap-2">
+                    <span class="text-4xl font-semibold tabular-nums text-ink-900 dark:text-white">{{ $indicator->latestValue ?? '0.0' }}</span>
+                    <span class="text-sm font-medium text-ink-500 dark:text-ink-400">{{ __($indicator->unit) }}</span>
                 </div>
 
-                <span
-                    class="text-[10px] font-black uppercase text-gray-400 tracking-widest block mb-4">{{ __('Current Performance') }}</span>
-                <div class="flex items-baseline gap-3 mb-8">
-                    <span
-                        class="text-7xl font-black text-gray-900 dark:text-gray-100 tracking-tighter">{{ $indicator->latestValue ?? '0.0' }}</span>
-                    <span class="text-xl font-bold text-gray-400">{{ __($indicator->unit) }}</span>
-                </div>
-
-                <div class="flex flex-col gap-4">
-                    <div
-                        class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-700">
-                        <span
-                            class="text-[10px] font-black uppercase text-gray-500 tracking-tight">{{ __('Reporting Year') }}</span>
-                        <span class="text-sm font-black">{{ $indicator->latestYear ?? 'N/A' }}</span>
+                <div class="flex flex-col gap-3">
+                    <div class="flex items-center justify-between rounded-lg border border-ink-100 bg-ink-50 p-3 dark:border-ink-700 dark:bg-ink-800/50">
+                        <span class="text-xs font-medium text-ink-600 dark:text-ink-400">{{ __('Reporting Year') }}</span>
+                        <span class="text-sm font-semibold text-ink-900 dark:text-ink-100">{{ $indicator->latestYear ?? 'N/A' }}</span>
                     </div>
-                    <div
-                        class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-700">
-                        <span
-                            class="text-[10px] font-black uppercase text-gray-500 tracking-tight">{{ __('Status') }}</span>
-                        <span
-                            class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest text-white shadow-xl {{ $indicator->performance_color_class }}">
+                    <div class="flex items-center justify-between rounded-lg border border-ink-100 bg-ink-50 p-3 dark:border-ink-700 dark:bg-ink-800/50">
+                        <span class="text-xs font-medium text-ink-600 dark:text-ink-400">{{ __('Status') }}</span>
+                        <span class="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium text-white {{ $indicator->performance_color_class }}">
                             {{ $indicator->performance_label }}
                         </span>
                     </div>
@@ -81,57 +69,49 @@
             </div>
 
             <!-- Target & Progress Card -->
-            <div
-                class="bg-gray-900 dark:bg-indigo-950 p-10 rounded-[3rem] text-white shadow-2xl shadow-indigo-200/50 dark:shadow-none">
-                <div class="flex justify-between items-start mb-10">
+            <div class="rounded-xl bg-ink-900 p-6 text-white shadow-sm dark:bg-accent-900/60">
+                <div class="mb-6 flex items-start justify-between">
                     <div>
-                        <span
-                            class="text-[10px] font-black uppercase text-indigo-300 tracking-widest block mb-1">{{ __('Target for') }}
-                            {{ $indicator->target_year ?? '2030' }}</span>
-                        <div class="text-4xl font-black tracking-tighter">{{ $indicator->target_value ?? 'TBD' }} <span
-                                class="text-sm text-indigo-300">{{ __($indicator->unit) }}</span></div>
+                        <span class="mb-1 block text-xs font-medium text-accent-300">{{ __('Target for') }} {{ $indicator->target_year ?? '2030' }}</span>
+                        <div class="text-2xl font-semibold">{{ $indicator->target_value ?? 'TBD' }} <span class="text-sm text-accent-300">{{ __($indicator->unit) }}</span></div>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
-                        <svg class="w-6 h-6 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
+                        <svg class="h-5 w-5 text-accent-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                         </svg>
                     </div>
                 </div>
 
-                <div class="space-y-4">
-                    <div class="flex justify-between items-end">
-                        <span
-                            class="text-xs font-black uppercase tracking-widest text-indigo-300">{{ __('Progress to Target') }}</span>
-                        <span class="text-2xl font-black">{{ $indicator->progress_to_target ?? 0 }}%</span>
+                <div class="space-y-3">
+                    <div class="flex items-end justify-between">
+                        <span class="text-xs font-medium text-accent-300">{{ __('Progress to Target') }}</span>
+                        <span class="text-xl font-semibold tabular-nums">{{ $indicator->progress_to_target ?? 0 }}%</span>
                     </div>
-                    <div class="w-full bg-white/10 rounded-full h-3 overflow-hidden">
-                        <div class="h-full bg-white rounded-full transition-all duration-1000 ease-out shadow-[0_0_20px_rgba(255,255,255,0.5)]"
+                    <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                        <div class="h-full rounded-full bg-white transition-all duration-500"
                             style="width: {{ min(100, $indicator->progress_to_target ?? 0) }}%"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Context Info -->
-            <div class="px-6">
-                <h4 class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-4">
+            <div class="rounded-xl border border-ink-200 bg-white p-6 dark:border-ink-700 dark:bg-ink-900">
+                <h2 class="mb-4 text-xs font-medium text-ink-500 dark:text-ink-400">
                     {{ __('Metadata & Sources') }}
-                </h4>
-                <div class="space-y-6">
+                </h2>
+                <div class="space-y-4">
                     <div>
-                        <span
-                            class="text-[10px] font-black uppercase text-indigo-600 block mb-1">{{ __('Custodian Organizations') }}</span>
+                        <span class="mb-2 block text-xs font-medium text-ink-600 dark:text-ink-400">{{ __('Custodian Organizations') }}</span>
                         <div class="flex flex-wrap gap-2">
                             @foreach($indicator->organizations as $org)
-                                <span
-                                    class="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl text-xs font-bold text-gray-600 dark:text-gray-300 shadow-sm">{{ $org->name }}</span>
+                                <span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-ink-600 ring-1 ring-inset ring-ink-200 dark:text-ink-300 dark:ring-ink-700">{{ $org->name }}</span>
                             @endforeach
                         </div>
                     </div>
                     <div>
-                        <span
-                            class="text-[10px] font-black uppercase text-indigo-600 block mb-1">{{ __('Frequency of Monitoring') }}</span>
-                        <p class="text-sm font-bold text-gray-900 dark:text-gray-100">
+                        <span class="mb-1 block text-xs font-medium text-ink-600 dark:text-ink-400">{{ __('Frequency of Monitoring') }}</span>
+                        <p class="text-sm font-medium text-ink-900 dark:text-ink-100">
                             {{ __('Annual Collection Cycle') }}
                         </p>
                     </div>
@@ -140,18 +120,17 @@
         </div>
 
         <!-- Right Visual Column -->
-        <div class="lg:col-span-8 space-y-10">
+        <div class="space-y-6 lg:col-span-8">
             <!-- Visualization Canvas -->
-            <div
-                class="bg-white dark:bg-gray-900 rounded-[3rem] p-10 border border-gray-100 dark:border-gray-800 shadow-2xl shadow-gray-200/50 dark:shadow-none">
-                <div class="flex justify-between items-center mb-10">
-                    <h3 class="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tighter">
+            <div class="rounded-xl border border-ink-200 bg-white p-6 dark:border-ink-700 dark:bg-ink-900">
+                <div class="mb-6 flex items-center justify-between">
+                    <h2 class="text-lg font-semibold text-ink-900 dark:text-white">
                         {{ __('Time Series Analysis') }}
-                    </h3>
-                    <div class="flex items-center gap-4">
-                        <a href="{{ route('public.map', ['indicator' => $indicator->id]) }}" wire:navigate
-                            class="inline-flex items-center px-6 py-3 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-indigo-600 hover:text-white transition shadow-lg transition-transform hover:-translate-y-0.5">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    </h2>
+                    <div class="flex items-center gap-3">
+                        <a href="{{ route('public.map', ['indicator' => $indicator->slug]) }}" wire:navigate
+                            class="inline-flex cursor-pointer items-center rounded-lg bg-accent-50 px-4 py-2 text-sm font-medium text-accent-700 shadow-sm transition-colors hover:bg-ink-900 hover:text-white dark:bg-accent-900/30 dark:text-accent-400 dark:hover:bg-accent-600">
+                            <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                             </svg>
@@ -160,48 +139,44 @@
                     </div>
                 </div>
 
-                <div class="h-[500px] w-full relative">
+                <div class="relative h-[400px] w-full">
                     <canvas id="progressChart"></canvas>
                 </div>
             </div>
 
             <!-- Raw Data Table -->
-            <div
-                class="bg-white dark:bg-gray-900 rounded-[3rem] p-10 border border-gray-100 dark:border-gray-800 shadow-2xl shadow-gray-200/50 dark:shadow-none">
-                <h3 class="text-xl font-black text-gray-900 dark:text-white uppercase tracking-tighter mb-8">
-                    {{ __('Data points breakdown') }}
-                </h3>
-                <div class="overflow-hidden border border-gray-50 dark:border-gray-800 rounded-3xl">
-                    <table class="w-full text-left border-collapse">
+            <div class="rounded-xl border border-ink-200 bg-white p-6 dark:border-ink-700 dark:bg-ink-900">
+                <h2 class="mb-6 text-lg font-semibold text-ink-900 dark:text-white">
+                    {{ __('Data Points Breakdown') }}
+                </h2>
+                <div class="overflow-hidden rounded-lg border border-ink-200 dark:border-ink-700">
+                    <table class="w-full border-collapse text-left">
                         <thead>
-                            <tr class="bg-gray-50 dark:bg-gray-800/50">
-                                <th class="px-8 py-5 text-[10px] font-black uppercase text-gray-400 tracking-widest">
+                            <tr class="border-b border-ink-200 bg-ink-50 dark:border-ink-700 dark:bg-ink-800/50">
+                                <th class="px-4 py-3 text-xs font-medium text-ink-500 dark:text-ink-400">
                                     {{ __('Fiscal Year') }}
                                 </th>
-                                <th class="px-8 py-5 text-[10px] font-black uppercase text-gray-400 tracking-widest">
+                                <th class="px-4 py-3 text-xs font-medium text-ink-500 dark:text-ink-400">
                                     {{ __('Observed Value') }}
                                 </th>
-                                <th
-                                    class="px-8 py-5 text-[10px] font-black uppercase text-gray-400 tracking-widest text-right">
+                                <th class="px-4 py-3 text-right text-xs font-medium text-ink-500 dark:text-ink-400">
                                     {{ __('Notes') }}
                                 </th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-50 dark:divide-gray-800">
+                        <tbody class="divide-y divide-ink-100 dark:divide-ink-700">
                             @foreach($indicator->dataPoints as $dp)
-                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
-                                    <td class="px-8 py-6 text-sm font-black text-gray-900 dark:text-gray-100">
+                                <tr class="transition-colors hover:bg-ink-50 dark:hover:bg-white/5">
+                                    <td class="px-4 py-3 text-sm font-medium text-ink-900 dark:text-ink-100">
                                         {{ $dp->year }}
                                     </td>
-                                    <td class="px-8 py-6">
+                                    <td class="px-4 py-3">
                                         <div class="flex items-center gap-2">
-                                            <span class="text-lg font-black text-indigo-600">{{ $dp->value }}</span>
-                                            <span
-                                                class="text-[10px] font-bold text-gray-400 uppercase">{{ __($indicator->unit) }}</span>
+                                            <span class="text-base font-semibold tabular-nums text-accent-700 dark:text-accent-400">{{ $dp->value }}</span>
+                                            <span class="text-xs font-medium text-ink-500 dark:text-ink-400">{{ __($indicator->unit) }}</span>
                                         </div>
                                     </td>
-                                    <td
-                                        class="px-8 py-6 text-right text-xs text-gray-400 font-medium italic max-w-xs truncate ml-auto">
+                                    <td class="max-w-xs truncate px-4 py-3 text-right text-xs text-ink-500 dark:text-ink-400">
                                         {{ $dp->source_document ?? $dp->notes ?? __('Validated Official Data') }}
                                     </td>
                                 </tr>
@@ -214,17 +189,14 @@
     </div>
 
     <!-- Footer Action -->
-    <div class="mt-16 flex justify-center pb-20">
-        <a href="{{ route('public.sdgs.detail', $indicator->sdg_id) }}" wire:navigate
-            class="group inline-flex items-center gap-4 px-10 py-5 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-[2rem] shadow-xl hover:shadow-2xl transition hover:-translate-y-1">
+    <div class="mt-12 flex justify-center">
+        <a href="{{ route('public.sdgs.detail', $indicator->sdg) }}" wire:navigate
+            class="group inline-flex cursor-pointer items-center gap-4 rounded-xl border border-ink-200 bg-white px-6 py-4 shadow-sm transition-shadow hover:shadow-md dark:border-ink-700 dark:bg-ink-900">
             <img src="{{ asset('assets/images/sdgs/sdg-' . $indicator->sdg->number . '.png') }}"
-                alt="SDG {{ $indicator->sdg->number }}" class="w-16 h-16 rounded-xl shadow-lg">
+                alt="SDG {{ $indicator->sdg->number }}" class="h-12 w-12 rounded-lg shadow-sm">
             <div>
-                <span
-                    class="text-[10px] font-black uppercase text-gray-400 block tracking-widest">{{ __('Back to Goal Monitoring') }}</span>
-                <span
-                    class="text-sm font-black text-gray-900 dark:text-gray-100 uppercase tracking-tighter">{{ __('Goal') }}
-                    {{ $indicator->sdg->number }}: {{ $indicator->sdg->title }}</span>
+                <span class="block text-xs font-medium text-ink-500 dark:text-ink-400">{{ __('Back to Goal Monitoring') }}</span>
+                <span class="text-sm font-semibold text-ink-900 dark:text-ink-100">{{ __('Goal') }} {{ $indicator->sdg->number }}: {{ $indicator->sdg->title }}</span>
             </div>
         </a>
     </div>
@@ -252,27 +224,25 @@
                     datasets: [{
                         label: "{{ __('Observed Progress') }}",
                         data: data,
-                        borderColor: '#6366F1',
+                        borderColor: '#0369A1',
                         backgroundColor: (context) => {
                             const chart = context.chart;
                             const { ctx, chartArea } = chart;
                             if (!chartArea) return null;
                             const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-                            gradient.addColorStop(0, 'rgba(99, 102, 241, 0)');
-                            gradient.addColorStop(1, 'rgba(99, 102, 241, 0.2)');
+                            gradient.addColorStop(0, 'rgba(3, 105, 161, 0)');
+                            gradient.addColorStop(1, 'rgba(3, 105, 161, 0.18)');
                             return gradient;
                         },
-                        borderWidth: 5,
+                        borderWidth: 4,
                         fill: true,
                         tension: 0.45,
-                        pointRadius: 8,
-                        pointHoverRadius: 10,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
                         pointBackgroundColor: '#fff',
-                        pointBorderColor: '#6366F1',
+                        pointBorderColor: '#0369A1',
                         pointBorderWidth: 3,
-                        pointHoverBorderWidth: 4,
-                        shadowBlur: 15,
-                        shadowColor: 'rgba(99, 102, 241, 0.4)',
+                        pointHoverBorderWidth: 3,
                     }]
                 },
                 options: {
@@ -282,11 +252,11 @@
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: '#111827',
-                            padding: 20,
-                            titleFont: { size: 14, weight: '900', family: 'Inter' },
-                            bodyFont: { size: 13, family: 'Inter', weight: 'bold' },
-                            cornerRadius: 16,
+                            backgroundColor: '#0F172A',
+                            padding: 16,
+                            titleFont: { size: 14, weight: '700' },
+                            bodyFont: { size: 13, weight: '600' },
+                            cornerRadius: 10,
                             displayColors: false,
                             callbacks: {
                                 label: function (context) {
@@ -298,9 +268,9 @@
                     scales: {
                         y: {
                             beginAtZero: false,
-                            grid: { color: 'rgba(0,0,0,0.03)', drawBorder: false },
+                            grid: { color: 'rgba(100, 116, 139, 0.1)', drawBorder: false },
                             ticks: {
-                                color: '#9CA3AF',
+                                color: '#94A3B8',
                                 font: { size: 11, weight: 'bold' },
                                 padding: 15,
                                 callback: function (value) { return value + ' {{ $indicator->unit }}'; }
@@ -308,7 +278,7 @@
                         },
                         x: {
                             grid: { display: false },
-                            ticks: { color: '#9CA3AF', font: { size: 11, weight: 'bold' }, padding: 15 }
+                            ticks: { color: '#94A3B8', font: { size: 11, weight: 'bold' }, padding: 15 }
                         }
                     }
                 }

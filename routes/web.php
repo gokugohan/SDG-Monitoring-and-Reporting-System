@@ -2,12 +2,17 @@
 
 use App\Livewire\Admin\IndicatorCategoryForm;
 use App\Livewire\Admin\IndicatorCategoryList;
+use App\Livewire\Admin\IndicatorCategoryShow;
 use App\Livewire\Admin\IndicatorStatusForm;
 use App\Livewire\Admin\IndicatorStatusList;
+use App\Livewire\Admin\IndicatorStatusShow;
 use App\Livewire\Admin\IndicatorDataSourceForm;
 use App\Livewire\Admin\IndicatorDataSourceList;
 use App\Livewire\Admin\MunicipalityForm;
 use App\Livewire\Admin\MunicipalityList;
+use App\Livewire\Admin\MunicipalityShow;
+use App\Livewire\Admin\OrganizationShow;
+use App\Livewire\Admin\UserShow;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Livewire\Public\PublicSdgOverview;
@@ -29,6 +34,9 @@ use App\Livewire\Admin\UserManagement;
 use App\Livewire\Admin\UserForm;
 use App\Livewire\Admin\DataApprovalQueue;
 use App\Livewire\Admin\DataImport;
+use App\Livewire\Admin\ImportHistoryList;
+use App\Livewire\Admin\ImportBatchShow;
+use App\Livewire\Admin\RecentDataList;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ImportTemplateController;
 use App\Http\Controllers\ApiDocumentationController;
@@ -39,8 +47,8 @@ use App\Livewire\Contributor\SubmissionStatus;
 
 // Public Routes (No Authentication Required)
 Route::get('/', PublicSdgOverview::class)->name('home');
-Route::get('/sdgs/{sdgId}', PublicSdgDetail::class)->name('public.sdgs.detail');
-Route::get('/indicators/{indicatorId}', PublicIndicatorDetail::class)->name('public.indicators.show');
+Route::get('/sdgs/{sdg}', PublicSdgDetail::class)->name('public.sdgs.detail');
+Route::get('/indicators/{indicator}', PublicIndicatorDetail::class)->name('public.indicators.show');
 Route::get('/municipalities/{municipalityId}', MunicipalityDetail::class)->name('public.municipalities.show');
 Route::get('/search', SearchIndicators::class)->name('public.search');
 Route::get('/map/{indicator?}', IndicatorMap::class)->name('public.map');
@@ -59,19 +67,6 @@ Route::get('/locale/{lang}', function ($lang) {
 // Authenticated Routes
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    // Dashboard Redirect based on role
-    Route::get('/dashboard', function () {
-        $user = auth()->user();
-
-        if ($user->isAdmin()) {
-            return redirect()->route('admin.dashboard');
-        } elseif ($user->isContributor()) {
-            return redirect()->route('contributor.dashboard');
-        } else {
-            return redirect()->route('home');
-        }
-    })->name('dashboard');
-
     // Notifications
     Route::get('/notifications', NotificationsList::class)->name('notifications');
 
@@ -82,8 +77,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 // Admin Routes
-Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', AdminDashboard::class)->name('dashboard');
+Route::middleware(['auth', 'verified', 'role:admin'])->prefix('console')->name('console.')->group(function () {
+    Route::get('/', AdminDashboard::class)->name('dashboard');
 
     // SDG Management
     Route::get('/sdgs', SdgList::class)->name('sdgs.index');
@@ -98,16 +93,19 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     // Indicator Category Registry
     Route::get('/categories', IndicatorCategoryList::class)->name('indicator-categories.index');
     Route::get('/categories/create', IndicatorCategoryForm::class)->name('indicator-categories.create');
+    Route::get('/categories/{categoryId}', IndicatorCategoryShow::class)->name('indicator-categories.show');
     Route::get('/categories/{categoryId}/edit', IndicatorCategoryForm::class)->name('indicator-categories.edit');
 
     // Indicator Status Registry
     Route::get('/statuses', IndicatorStatusList::class)->name('indicator-statuses.index');
     Route::get('/statuses/create', IndicatorStatusForm::class)->name('indicator-statuses.create');
+    Route::get('/statuses/{statusId}', IndicatorStatusShow::class)->name('indicator-statuses.show');
     Route::get('/statuses/{statusId}/edit', IndicatorStatusForm::class)->name('indicator-statuses.edit');
 
     // Municipality Registry
     Route::get('/municipalities', MunicipalityList::class)->name('municipalities.index');
     Route::get('/municipalities/create', MunicipalityForm::class)->name('municipalities.create');
+    Route::get('/municipalities/{municipalityId}', MunicipalityShow::class)->name('municipalities.show');
     Route::get('/municipalities/{municipalityId}/edit', MunicipalityForm::class)->name('municipalities.edit');
 
     // Data Source Registry
@@ -123,12 +121,17 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     // Organization Management
     Route::get('/organizations', OrganizationList::class)->name('organizations.index');
     Route::get('/organizations/create', OrganizationForm::class)->name('organizations.create');
+    Route::get('/organizations/{organizationId}', OrganizationShow::class)->name('organizations.show');
     Route::get('/organizations/{organizationId}/edit', OrganizationForm::class)->name('organizations.edit');
 
     // User Management
     Route::get('/users', UserManagement::class)->name('users.index');
     Route::get('/users/create', UserForm::class)->name('users.create');
+    Route::get('/users/{userId}', UserShow::class)->name('users.show');
     Route::get('/users/{userId}/edit', UserForm::class)->name('users.edit');
+
+    // Recent Data (all measurements, newest first, regardless of source)
+    Route::get('/recent-data', RecentDataList::class)->name('recent-data');
 
     // Data Approval
     Route::get('/data-approval', DataApprovalQueue::class)->name('data-approval');
@@ -137,6 +140,8 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/import-data', DataImport::class)->name('import-data');
     Route::get('/import-data/template', [ImportTemplateController::class, 'emptyTemplate'])->name('import-template');
     Route::get('/import-data/export', [ImportTemplateController::class, 'withRecords'])->name('import-export');
+    Route::get('/import-data/history', ImportHistoryList::class)->name('import-history');
+    Route::get('/import-data/history/{batchId}', ImportBatchShow::class)->name('import-history.show');
 
     // Reports
     Route::prefix('reports')->name('reports.')->group(function () {

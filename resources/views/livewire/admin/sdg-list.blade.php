@@ -1,6 +1,6 @@
 <div>
-    <div class="py-8 px-6 lg:px-10">
-        <div class="max-w-7xl mx-auto">
+    <div>
+        <div>
             <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-6">
                 <div>
                     <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
@@ -10,8 +10,8 @@
                         Manage Sustainable Development Goals
                     </p>
                 </div>
-                <a href="{{ route('admin.sdgs.create') }}" wire:navigate
-                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 transition">
+                <a href="{{ route('console.sdgs.create') }}" wire:navigate
+                    class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-700 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
@@ -30,7 +30,7 @@
                     <label class="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1.5">Search</label>
                     <div class="relative">
                         <input type="text" wire:model.live="search" placeholder="Search by number or title..."
-                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 pl-9">
+                            class="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 pl-9">
                         <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -45,9 +45,9 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-gray-200 dark:border-gray-700">
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">#</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Title</th>
-                                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Indicators</th>
+                                <x-th-sortable field="number" :sort-field="$sortField" :sort-direction="$sortDirection">#</x-th-sortable>
+                                <x-th-sortable field="title" :sort-field="$sortField" :sort-direction="$sortDirection">Title</x-th-sortable>
+                                <x-th-sortable field="indicators_count" :sort-field="$sortField" :sort-direction="$sortDirection">Indicators</x-th-sortable>
                                 <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400">Color</th>
                                 <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400">Actions</th>
                             </tr>
@@ -82,8 +82,8 @@
                                     </td>
                                     <td class="px-4 py-3 text-right whitespace-nowrap">
                                         <div class="flex justify-end items-center gap-1">
-                                            <a href="{{ route('admin.sdgs.edit', $sdg->id) }}" wire:navigate
-                                                class="p-1.5 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                                            <a href="{{ route('console.sdgs.edit', $sdg->id) }}" wire:navigate
+                                                class="p-1.5 text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition"
                                                 title="Edit">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

@@ -3,16 +3,19 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Municipality;
+use App\Livewire\Concerns\HasSortableColumns;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class MunicipalityList extends Component
 {
-    use WithPagination;
+    use WithPagination, HasSortableColumns;
 
     public $search = '';
     public $showDeleteModal = false;
     public $municipalityToDelete = null;
+    public $sortField = 'name';
+    public $sortDirection = 'asc';
 
     protected $queryString = ['search'];
 
@@ -47,7 +50,7 @@ class MunicipalityList extends Component
                     ->orWhere('code', 'like', '%' . $this->search . '%');
             })
             ->withCount('dataPoints')
-            ->orderBy('name')
+            ->orderBy(in_array($this->sortField, ['name', 'code', 'type', 'area', 'data_points_count']) ? $this->sortField : 'name', $this->sortDirection)
             ->paginate(10);
 
         return view('livewire.admin.municipality-list', [

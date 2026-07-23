@@ -83,16 +83,14 @@ class DataPointForm extends Component
             $dataPoint->update($data);
             session()->flash('message', 'Data point updated successfully.');
         } else {
-            $data['approval_status'] = 'approved';
+            $data['approval_status'] = 'submitted';
             $data['submitted_by'] = auth()->id();
             $data['submitted_at'] = now();
-            $data['reviewed_by'] = auth()->id();
-            $data['reviewed_at'] = now();
             DataPoint::create($data);
-            session()->flash('message', 'Data point created successfully.');
+            session()->flash('message', 'Data point created and sent for approval.');
         }
 
-        return redirect()->route('admin.indicators.data-points', $this->indicator_id);
+        return redirect()->route('console.indicators.data-points', $this->indicator_id);
     }
 
     public function render()

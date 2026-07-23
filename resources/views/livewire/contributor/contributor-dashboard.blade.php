@@ -1,5 +1,5 @@
-<div class="py-8 px-6 lg:px-10">
-    <div class="max-w-7xl mx-auto">
+<div>
+    <div>
         <!-- Header -->
         <div class="mb-8">
             <h2 class="text-xl font-semibold text-gray-950 dark:text-white">
@@ -14,7 +14,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
             <div class="glass-card p-5">
                 <div class="flex items-center gap-3 mb-3">
-                    <div class="p-2 bg-indigo-50 dark:bg-indigo-950/30 rounded-lg text-indigo-600 dark:text-indigo-400">
+                    <div class="p-2 bg-brand-50 dark:bg-brand-950/30 rounded-lg text-brand-600 dark:text-brand-400">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -42,14 +42,14 @@
                 </div>
             </div>
 
-            <div class="glass-card p-5 bg-indigo-600">
+            <div class="glass-card p-5 bg-brand-600">
                 <div class="flex flex-col h-full justify-between">
                     <div>
                         <h3 class="text-lg font-semibold text-white mb-1">Ready to report?</h3>
-                        <p class="text-sm text-indigo-200 mb-4">Submit your next data entry</p>
+                        <p class="text-sm text-brand-200 mb-4">Submit your next data entry</p>
                     </div>
                     <a href="{{ route('contributor.data-entry') }}" wire:navigate
-                        class="inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-indigo-600 shadow-sm hover:bg-gray-50 transition">
+                        class="inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-brand-600 shadow-sm hover:bg-gray-50 transition">
                         Start submission
                     </a>
                 </div>
@@ -127,11 +127,11 @@
                             <div class="flex items-start gap-3">
                                 <div class="flex-1">
                                     <div class="flex justify-between items-start mb-1">
-                                        <span class="text-xs font-medium text-indigo-600">{{ $submission->year }}</span>
+                                        <span class="text-xs font-medium text-brand-600">{{ $submission->year }}</span>
                                         <span class="text-xs text-gray-400">{{ $submission->created_at->diffForHumans() }}</span>
                                     </div>
                                     <div class="text-sm font-medium text-gray-900 dark:text-gray-100">
-                                        {{ $submission->indicator->code }}: <span class="text-indigo-600 tabular-nums">{{ number_format($submission->value, 2) }}</span>
+                                        {{ $submission->indicator->code }}: <span class="text-brand-600 tabular-nums">{{ number_format($submission->value, 2) }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -198,14 +198,14 @@
                     datasets: [{
                         label: 'Submissions',
                         data: chartData.submissionActivity.data,
-                        borderColor: '#6366F1',
-                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        borderColor: '#465FFF',
+                        backgroundColor: 'rgba(70, 95, 255, 0.1)',
                         borderWidth: 3,
                         fill: true,
                         tension: 0.4,
                         pointRadius: 5,
                         pointBackgroundColor: '#fff',
-                        pointBorderColor: '#6366F1',
+                        pointBorderColor: '#465FFF',
                         pointBorderWidth: 2,
                     }]
                 },

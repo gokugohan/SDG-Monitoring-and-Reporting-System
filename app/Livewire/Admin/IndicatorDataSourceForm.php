@@ -72,7 +72,7 @@ class IndicatorDataSourceForm extends Component
             session()->flash('message', 'Institutional data source registered successfully.');
         }
 
-        return redirect()->route('admin.indicator-data-sources.index');
+        return redirect()->route('console.indicator-data-sources.index');
     }
 
     public function render()
